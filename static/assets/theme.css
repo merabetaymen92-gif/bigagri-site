@@ -188,3 +188,24 @@ td.num { color: var(--slate); }
 .section-photo .sec-head h2, .section-photo .sec-head .eyebrow, .section-photo .sec-head .link-arrow { color: #fff !important; }
 .section-photo .sec-head .eyebrow::before { background: #fff !important; }
 .section-photo .crop-card, .section-photo .n-card { box-shadow: 0 18px 40px rgba(0,0,0,.28); }
+
+/* En-tête de page avec photo (À propos) : photo nette, texte lisible sur dégradé blanc */
+.page-head.ph-photo { background: #fff var(--bg) center / cover no-repeat; padding-block: clamp(72px, 10vw, 140px); border-bottom: 0; }
+.page-head.ph-photo::after { mask-image: none; -webkit-mask-image: none; background: linear-gradient(90deg, rgba(255,255,255,.96) 0%, rgba(255,255,255,.88) 40%, rgba(255,255,255,.25) 72%, rgba(255,255,255,0) 100%); }
+[dir="rtl"] .page-head.ph-photo::after { background: linear-gradient(270deg, rgba(255,255,255,.96) 0%, rgba(255,255,255,.88) 40%, rgba(255,255,255,.25) 72%, rgba(255,255,255,0) 100%); }
+.page-head.ph-photo .ph-glow { display: none; }
+.page-head.ph-photo .lead { color: #333; max-width: 560px; }
+@media (max-width: 760px) { .page-head.ph-photo::after { background: rgba(255,255,255,.82) !important; } }
+
+/* Pied de page avec photo + filtre noir transparent */
+.site-footer.foot-photo { position: relative; isolation: isolate; background: #111 var(--bg) center / cover no-repeat; color: rgba(255,255,255,.82); border-top: 0; }
+.site-footer.foot-photo::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,.78), rgba(0,0,0,.86)); }
+.foot-photo .foot-h { color: #fff; }
+.foot-photo .foot-list a, .foot-photo .foot-list span, .foot-photo p { color: rgba(255,255,255,.82); }
+.foot-photo .foot-list a:hover { color: var(--green); }
+.foot-photo .footer-bottom { border-color: rgba(255,255,255,.15); color: rgba(255,255,255,.6); }
+.foot-photo .footer-bottom a { color: rgba(255,255,255,.75); }
+.foot-photo .social a { background: rgba(255,255,255,.1); color: #fff; }
+.foot-photo .social a:hover { background: var(--green); }
+.site-footer.foot-photo .logo-color { display: none !important; }
+.site-footer.foot-photo .logo-white { display: block !important; }

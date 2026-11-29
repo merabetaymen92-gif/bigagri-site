@@ -283,6 +283,7 @@ collections:
         fields:
           - { label: Titre, name: title, widget: string, i18n: true }
           - { label: Introduction, name: intro, widget: text, i18n: true }
+          - { label: "Photo d’en-tête (large, ~2000 px)", name: header_image, widget: image, required: false, i18n: false }
           - { label: Texte, name: body, widget: markdown, i18n: true, buttons: [bold, link, heading-two, bulleted-list], editor_components: [] }
           - label: Valeurs
             name: values
@@ -331,3 +332,4 @@ collections:
           - { label: Instagram (lien), name: instagram, widget: string, required: false, i18n: duplicate }
           - { label: LinkedIn (lien), name: linkedin, widget: string, required: false, i18n: duplicate }
           - { label: Texte du pied de page, name: footer_text, widget: text, i18n: true }
+          - { label: "Photo de fond du pied de page (assombrie automatiquement)", name: footer_image, widget: image, required: false, i18n: false }

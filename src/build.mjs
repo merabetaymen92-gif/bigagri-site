@@ -188,7 +188,7 @@ ${ld ? `<script type="application/ld+json">${ld}</script>` : ''}
 <main id="main">
 ${body}
 </main>
-<footer class="site-footer">
+<footer class="site-footer${s.footer_image ? ` foot-photo" style="--bg:url('${esc(s.footer_image)}')` : ''}">
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <a class="logo logo-light" href="${L(route(lang, 'home'))}">${logo(L(''))}</a>
@@ -258,7 +258,7 @@ function productCard(p, lang, up, catMap, i = 0) {
 }
 
 const altFor = (key, slug) => Object.fromEntries(LANGS.map((l) => [l, route(l, key, slug)]));
-const pageHead = (title, intro, crumbs = '') => `<section class="page-head"><span class="ph-glow" aria-hidden="true"></span><div class="wrap">${crumbs}<h1 class="ph-title">${esc(title)}</h1>${intro ? `<p class="lead">${esc(intro)}</p>` : ''}</div></section>`;
+const pageHead = (title, intro, crumbs = '', bg = '') => `<section class="page-head${bg ? ` ph-photo" style="--bg:url('${esc(bg)}')` : ''}"><span class="ph-glow" aria-hidden="true"></span><div class="wrap">${crumbs}<h1 class="ph-title">${esc(title)}</h1>${intro ? `<p class="lead">${esc(intro)}</p>` : ''}</div></section>`;
 
 // ---------- pages ----------
 const ELEMENTS = [['N', 7], ['P', 15], ['K', 19], ['Ca', 20], ['Fe', 26], ['Zn', 30]];
@@ -379,7 +379,7 @@ function newsCard(n, lang, up, i = 0) {
 
 function aboutPage(lang) {
   const t = T[lang], a = loc(pagesRaw.about, lang); const pagePath = route(lang, 'about'); const up = '../';
-  const body = `${pageHead(a.title, a.intro)}
+  const body = `${pageHead(a.title, a.intro, '', a.header_image)}
 <section class="section"><div class="wrap about-grid">
   <div class="prose">${md(a.body)}</div>
   <aside class="values">${(a.values || []).map((v) => `<div class="value"><h2>${esc(v.title)}</h2><p>${esc(v.text)}</p></div>`).join('')}</aside>
