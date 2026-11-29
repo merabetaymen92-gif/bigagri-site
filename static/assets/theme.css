@@ -180,3 +180,11 @@ td.num { color: var(--slate); }
 [dir="rtl"] .hero.has-media .hero-shade { background: linear-gradient(270deg, rgba(255,255,255,.97) 0%, rgba(255,255,255,.9) 38%, rgba(255,255,255,.35) 68%, rgba(255,255,255,.05) 100%); }
 [dir="rtl"] .hero-media { object-position: 30% 50%; }
 @media (max-width: 900px) { .hero.has-media .hero-shade, [dir="rtl"] .hero.has-media .hero-shade { background: linear-gradient(180deg, rgba(255,255,255,.93) 0%, rgba(255,255,255,.86) 60%, rgba(255,255,255,.6) 100%); } }
+
+/* Sections avec photo de fond (Cultures, Actualités) */
+.section-photo { position: relative; background: #0b3d24 var(--bg) center / cover no-repeat; isolation: isolate; }
+.section-photo::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(4,52,30,.78) 0%, rgba(4,52,30,.55) 55%, rgba(4,52,30,.72) 100%); }
+@media (min-width: 1024px) and (hover: hover) { .section-photo { background-attachment: fixed; } }
+.section-photo .sec-head h2, .section-photo .sec-head .eyebrow, .section-photo .sec-head .link-arrow { color: #fff !important; }
+.section-photo .sec-head .eyebrow::before { background: #fff !important; }
+.section-photo .crop-card, .section-photo .n-card { box-shadow: 0 18px 40px rgba(0,0,0,.28); }

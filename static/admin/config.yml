@@ -232,6 +232,8 @@ collections:
           - { label: Titre principal, name: hero_title, widget: string, i18n: true }
           - { label: "Image de fond du haut de page (photo large, ~1920 px)", name: hero_image, widget: image, required: false, i18n: false }
           - { label: "Vidéo de fond (MP4 court, en boucle, < 5 Mo ; remplace l’image sur ordinateur)", name: hero_video, widget: file, required: false, i18n: false, media_library: { config: { multiple: false } } }
+          - { label: "Photo de fond – section Cultures (large, ~2000 px)", name: crops_bg, widget: image, required: false, i18n: false }
+          - { label: "Photo de fond – section Actualités (large, ~2000 px)", name: news_bg, widget: image, required: false, i18n: false }
           - { label: Texte d’introduction, name: hero_text, widget: text, i18n: true }
           - label: Points forts
             name: strengths

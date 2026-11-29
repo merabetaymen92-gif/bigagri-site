@@ -326,7 +326,7 @@ ${(h.services || []).length ? `<section class="section services"><div class="wra
   </div>
 </div></section>
 
-<section class="section"><div class="wrap">
+<section class="section${bgSec(h.crops_bg)}><div class="wrap">
   <div class="sec-head" data-reveal><div><p class="eyebrow">${t.nav.crops}</p><h2>${t.cropsTitle}</h2></div><a class="link-arrow" href="${up}${route(lang, 'crops')}">${t.allCrops}${icon('arrow', 'ic flip')}</a></div>
   <div class="crop-grid">${cropsSorted(lang).map((c, i) => cropCard(c, lang, up, i)).join('')}</div>
 </div></section>
@@ -343,7 +343,7 @@ ${(h.stats || []).length ? `<section class="stats"><div class="wrap stats-grid">
   <a class="btn btn-forest btn-shine" href="${up}${route(lang, 'catalogs')}">${icon('dl')}${t.nav.catalogs}</a>
 </div></section>
 
-${news.length ? `<section class="section section-tint"><div class="wrap">
+${news.length ? `<section class="section section-tint${bgSec(h.news_bg)}><div class="wrap">
   <div class="sec-head" data-reveal><div><p class="eyebrow">${t.nav.news}</p><h2>${t.latestNews}</h2></div><a class="link-arrow" href="${up}${route(lang, 'news')}">${t.viewAll}${icon('arrow', 'ic flip')}</a></div>
   <div class="n-grid">${news.map((n, i) => newsCard(n, lang, up, i)).join('')}</div>
 </div></section>` : ''}
@@ -371,6 +371,7 @@ ${(h.testimonials || []).length ? `<section class="section"><div class="wrap">
   return { pagePath, html: layout({ lang, pagePath, key: 'home', title: t.nav.home, description: h.hero_text, body, alt: altFor('home'), jsonld }) };
 }
 
+const bgSec = (u) => (u ? ` section-photo" style="--bg:url('${esc(u)}')"` : '"');
 function newsCard(n, lang, up, i = 0) {
   return `<article class="n-card" data-reveal style="--d:${(i % 3) * 0.1}s" data-cat="${esc(n.category || '')}"><a href="${up}${route(lang, 'article', n.slug)}" class="n-media" tabindex="-1" aria-hidden="true"><img src="${asset(up, n.image)}" alt="${esc(n.title)}" loading="lazy" width="800" height="450"></a>
   <div class="n-body"><p class="n-meta">${n.category ? `<span class="n-cat">${esc(T[lang].newsCats[n.category] || n.category)}</span>` : ''}<time datetime="${esc(n.date)}">${fmtDate(n.date, lang)}</time></p><h3><a href="${up}${route(lang, 'article', n.slug)}">${esc(n.title)}</a></h3><p>${esc(n.summary)}</p></div></article>`;
