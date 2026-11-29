@@ -3,6 +3,7 @@
 // Usage: node src/build.mjs            (production)
 //        node src/build.mjs --preview  (adds the admin demo and a root page for the shared preview)
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LANGS, DEFAULT_LANG, DIR, LOCALE, LANG_NAME, LANG_SHORT, T, WILAYAS } from './i18n.mjs';
@@ -76,6 +77,9 @@ const manufacturersRaw = readFolder('manufacturers');
 const ROUTES = { home: 'index.html', about: 'about.html', products: 'products.html', crops: 'crops.html', catalogs: 'catalogs.html', news: 'news.html', contact: 'contact.html', legal: 'legal.html' };
 const route = (lang, key, slug) => key === 'category' ? `${lang}/categories/${slug}.html` : key === 'crop' ? `${lang}/crops/${slug}.html` : key === 'product' ? `${lang}/products/${slug}.html` : key === 'article' ? `${lang}/news/${slug}.html` : `${lang}/${ROUTES[key]}`;
 
+// Version des fichiers CSS/JS : le navigateur recharge automatiquement après chaque modification (cache 7 jours).
+const AV = (f) => { try { return f + '?v=' + crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, 'static', f))).digest('hex').slice(0, 8); } catch { return f; } };
+
 // ---------- icons ----------
 const I = {
   drop: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
@@ -105,7 +109,7 @@ const icon = (n, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" fill="n
 
 // ---------- layout ----------
 function logo(base = '') {
-  return `<img class="logo-img logo-color" src="${base}assets/logo-bigagri.webp" alt="BIGAGRI" width="506" height="190"><img class="logo-img logo-white" src="${base}assets/logo-bigagri-white.png" alt="" aria-hidden="true" width="506" height="190">`;
+  return `<img class="logo-img logo-color" src="${base}assets/logo-bigagri.webp" alt="BIGAGRI" width="506" height="190" style="height:46px;width:auto"><img class="logo-img logo-white" src="${base}assets/logo-bigagri-white.png" alt="" aria-hidden="true" width="506" height="190" style="display:none;height:46px;width:auto">`;
 }
 
 
@@ -160,9 +164,9 @@ ${img === '/assets/og.png' ? '<meta property="og:image:width" content="1200">\n<
 <link rel="icon" href="${L('assets/favicon.png')}" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="${L('assets/apple-touch-icon.png')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${FONTS}">
-<link rel="stylesheet" href="${L('assets/site.css')}">
-<link rel="stylesheet" href="${L('assets/motion.css')}">
-<link rel="stylesheet" href="${L('assets/theme.css')}">
+<link rel="stylesheet" href="${L(AV('assets/site.css'))}">
+<link rel="stylesheet" href="${L(AV('assets/motion.css'))}">
+<link rel="stylesheet" href="${L(AV('assets/theme.css'))}">
 <script>document.documentElement.classList.add('js')</script>
 ${ld ? `<script type="application/ld+json">${ld}</script>` : ''}
 </head>
@@ -212,8 +216,8 @@ ${body}
   <div class="wrap footer-bottom"><span>© ${new Date().getFullYear()} BIGAGRI. ${t.rights}</span><a href="${L(route(lang, 'legal'))}">${t.legal}</a></div>
 </footer>
 <a class="wa-float" href="${wa}" target="_blank" rel="noopener" aria-label="${t.whatsapp}">${icon('wa')}<span>${t.whatsapp}</span></a>
-${key === 'contact' && TURNSTILE ? '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>\n' : ''}<script src="${L('assets/site.js')}" defer></script>
-<script src="${L('assets/motion.js')}" defer></script>
+${key === 'contact' && TURNSTILE ? '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>\n' : ''}<script src="${L(AV('assets/site.js'))}" defer></script>
+<script src="${L(AV('assets/motion.js'))}" defer></script>
 </body>
 </html>`;
 }
@@ -591,7 +595,7 @@ function rootPage() {
   // Language chooser. In production functions/index.js redirects "/" by browser language.
   const cards = LANGS.map((l) => `<a class="lang-card" href="${l}/index.html" lang="${l}" dir="${DIR[l]}"><b>${LANG_NAME[l]}</b><span>${esc(T[l].homeTitle.split('–')[1] || '')}</span></a>`).join('');
   const inner = `<main class="root"><div class="root-in"><span class="logo logo-light">${logo()}</span><p class="root-t">Choisissez votre langue · اختر لغتك · Choose your language</p><div class="lang-cards">${cards}</div>${PREVIEW ? '<p class="root-note">Aperçu de démonstration · <a href="admin/demo.html">Tableau de bord (démo)</a></p>' : ''}</div></main>`;
-  const head = `<title>BIGAGRI</title><meta name="description" content="${esc(T.fr.homeTitle)}"><link rel="stylesheet" href="${FONTS}"><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/theme.css"><link rel="icon" href="assets/favicon.png" type="image/png">`;
+  const head = `<title>BIGAGRI</title><meta name="description" content="${esc(T.fr.homeTitle)}"><link rel="stylesheet" href="${FONTS}"><link rel="stylesheet" href="${AV('assets/site.css')}"><link rel="stylesheet" href="${AV('assets/theme.css')}"><link rel="icon" href="assets/favicon.png" type="image/png">`;
   const full = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${head}<link rel="canonical" href="${SITE_URL}/fr/index.html"></head><body class="root-body">${inner}</body></html>`;
   // Fragment version for the preview host, which wraps the page in its own skeleton.
   const fragment = `<meta name="claude:viewport-fit-sides" content="cover">${head}<style>body{background:#12372A}</style>${inner}`;

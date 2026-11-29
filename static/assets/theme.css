@@ -162,13 +162,13 @@ td.num { color: var(--slate); }
 .svc h3 { margin-top: 6px; }
 @media (max-width: 900px) { .svc-grid { gap: 16px; } }
 
-/* logo officiel BIGAGRI (image) */
-.logo-img { display: block; height: 46px; width: auto; }
-.logo-white { display: none; }
-.site-header.over-hero:not(.scrolled) .logo-color { display: none; }
-.site-header.over-hero:not(.scrolled) .logo-white { display: block; }
-.site-footer .logo-img { height: 52px; }
-.root .logo-img { height: 84px; margin: 0 auto; }
-@media (max-width: 640px) { .logo-img { height: 38px; } }
+/* logo officiel BIGAGRI (image) — !important car l'image porte aussi une taille de secours en ligne */
+.logo-img { display: block; height: 46px !important; width: auto !important; }
+.logo-white { display: none !important; }
+.site-header.over-hero:not(.scrolled) .logo-color { display: none !important; }
+.site-header.over-hero:not(.scrolled) .logo-white { display: block !important; }
+.site-footer .logo-img { height: 52px !important; }
+.root .logo-img { height: 84px !important; margin: 0 auto; }
+@media (max-width: 640px) { .logo-img { height: 38px !important; } }
 /* photos produits réelles : image entière, sans recadrage */
 .p-media img, .p-hero-media img { object-fit: contain; background: #fff; }
