@@ -230,6 +230,8 @@ collections:
         fields:
           - { label: Petit titre, name: hero_eyebrow, widget: string, i18n: true }
           - { label: Titre principal, name: hero_title, widget: string, i18n: true }
+          - { label: "Image de fond du haut de page (photo large, ~1920 px)", name: hero_image, widget: image, required: false, i18n: false }
+          - { label: "Vidéo de fond (MP4 court, en boucle, < 5 Mo ; remplace l’image sur ordinateur)", name: hero_video, widget: file, required: false, i18n: false, media_library: { config: { multiple: false } } }
           - { label: Texte d’introduction, name: hero_text, widget: text, i18n: true }
           - label: Points forts
             name: strengths

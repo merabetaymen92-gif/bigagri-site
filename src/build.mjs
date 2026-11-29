@@ -231,6 +231,14 @@ function newsSorted(lang) { return newsRaw.map((n) => ({ slug: n.slug, ...loc(n.
 function catalogsSorted(lang) { return catalogsRaw.map((c) => ({ slug: c.slug, ...loc(c.raw, lang) })).sort((a, b) => (a.order || 99) - (b.order || 99)); }
 // images : ?v=<empreinte> pour que le navigateur affiche tout de suite une photo remplacée
 const asset = (up, p) => { if (!p) return ''; const r = String(p).replace(/^\//, ''); return up + (/\.(webp|png|jpe?g|svg|gif|avif)$/i.test(r) ? AV(r) : r); };
+// Fond du hero : vidéo en boucle (si fournie) sinon photo. Sur mobile / économie de données, la vidéo n'est pas chargée (seule l'image s'affiche).
+function heroMedia(h, up) {
+  const src = (u) => (/^https?:\/\//.test(u || '') ? u : asset(up, u));
+  const img = h.hero_image ? src(h.hero_image) : '';
+  if (h.hero_video) return `<video class="hero-media" autoplay muted loop playsinline preload="metadata"${img ? ` poster="${esc(img)}"` : ''} aria-hidden="true"><source src="${esc(src(h.hero_video))}" type="video/mp4"></video>
+  <script>(function(v){v=document.currentScript.previousElementSibling;if(matchMedia('(max-width:700px)').matches||(navigator.connection&&navigator.connection.saveData)||matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.innerHTML='';v.load();}})();</script>`;
+  return img ? `<img class="hero-media" src="${esc(img)}" alt="" fetchpriority="high" decoding="async" aria-hidden="true">` : '';
+}
 // Disponibilité affichée seulement si « Afficher la disponibilité » est coché dans Coordonnées & réglages.
 const SHOW_STATUS = settingsRaw.show_status === true;
 const statusPill = (st, lang) => !SHOW_STATUS ? '' : `<span class="pill pill-${esc(st)}"><i></i>${esc(T[lang].status[st] || st)}</span>`;
@@ -268,7 +276,8 @@ function homePage(lang) {
   const marqueeItems = [...cropsSorted(lang).map((c) => c.title), ...cats.map((c) => c.title)];
   const marquee = marqueeItems.map((x) => `<span>${esc(x)}</span><i aria-hidden="true">✦</i>`).join('');
   const body = `
-<section class="hero">
+<section class="hero${h.hero_video || h.hero_image ? ' has-media' : ''}">
+  ${heroMedia(h, up)}
   <canvas class="hero-canvas" aria-hidden="true"></canvas>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap hero-in">
