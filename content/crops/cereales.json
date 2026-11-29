@@ -3,7 +3,7 @@
     "title": "Céréales",
     "group": "Grandes cultures",
     "description": "Blé et orge : tallage, montaison et remplissage du grain.",
-    "image": "/uploads/crops/cereales.svg",
+    "image": "https://images.unsplash.com/photo-1437252611977-07f74518abd7?auto=format&fit=crop&w=1200&h=760&q=80",
     "order": 5
   },
   "ar": {

@@ -3,7 +3,7 @@
     "title": "Tomate",
     "group": "Maraîchage",
     "description": "Programmes de nutrition pour la tomate sous serre et de plein champ : enracinement, floraison, grossissement et qualité des fruits.",
-    "image": "/uploads/crops/tomate.svg",
+    "image": "https://images.unsplash.com/photo-1763844597037-aee96cf622a6?auto=format&fit=crop&w=1200&h=760&q=80",
     "order": 1
   },
   "ar": {

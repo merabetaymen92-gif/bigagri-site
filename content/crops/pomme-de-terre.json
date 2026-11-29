@@ -3,7 +3,7 @@
     "title": "Pomme de terre",
     "group": "Maraîchage",
     "description": "Nutrition équilibrée pour la tubérisation, le calibre et la conservation des tubercules.",
-    "image": "/uploads/crops/pomme-de-terre.svg",
+    "image": "https://images.unsplash.com/photo-1789369906737-86a2a5751161?auto=format&fit=crop&w=1200&h=760&q=80",
     "order": 2
   },
   "ar": {

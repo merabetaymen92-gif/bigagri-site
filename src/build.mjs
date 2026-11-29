@@ -117,6 +117,7 @@ const BRAND = { fr: 'BIGAGRI Algérie', ar: 'BIGAGRI الجزائر', en: 'BIGAG
 // Description courte pour Google (≈155 caractères, coupée sur un mot).
 const clip = (x, n = 155) => { x = String(x || '').replace(/\s+/g, ' ').trim(); if (x.length <= n) return x; const c = x.slice(0, n); return c.slice(0, c.lastIndexOf(' ') > 80 ? c.lastIndexOf(' ') : n).replace(/[\s,;:.–-]+$/, '') + '…'; };
 const abs = (p) => `${SITE_URL}/${p}`;
+const absImg = (p) => (/^https?:/i.test(p) ? p : SITE_URL + p);
 const ORG_ID = `${SITE_URL}/#organization`;
 function layout({ lang, pagePath, key, title, description, body, alt, ogImage, jsonld, crumbs, seoTitle, ogType = 'website', robots }) {
   const t = T[lang];
@@ -154,12 +155,12 @@ ${LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternat
 <meta property="og:title" content="${esc(fullTitle)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${SITE_URL}/${pagePath}">
-<meta property="og:image" content="${SITE_URL}${img}">
+<meta property="og:image" content="${absImg(img)}">
 ${img === '/assets/og.png' ? '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n' : ''}<meta property="og:image:alt" content="${esc(title)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(fullTitle)}">
 <meta name="twitter:description" content="${esc(description)}">
-<meta name="twitter:image" content="${SITE_URL}${img}">
+<meta name="twitter:image" content="${absImg(img)}">
 <meta name="theme-color" content="#5BB947">
 <link rel="icon" href="${L('assets/favicon.png')}" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="${L('assets/apple-touch-icon.png')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -230,7 +231,7 @@ function productsSorted(lang) { return productsRaw.map((p) => ({ slug: p.slug, .
 function newsSorted(lang) { return newsRaw.map((n) => ({ slug: n.slug, ...loc(n.raw, lang) })).sort((a, b) => String(b.date).localeCompare(String(a.date))); }
 function catalogsSorted(lang) { return catalogsRaw.map((c) => ({ slug: c.slug, ...loc(c.raw, lang) })).sort((a, b) => (a.order || 99) - (b.order || 99)); }
 // images : ?v=<empreinte> pour que le navigateur affiche tout de suite une photo remplacée
-const asset = (up, p) => { if (!p) return ''; const r = String(p).replace(/^\//, ''); return up + (/\.(webp|png|jpe?g|svg|gif|avif)$/i.test(r) ? AV(r) : r); };
+const asset = (up, p) => { if (!p) return ''; if (/^https?:/i.test(p)) return String(p); const r = String(p).replace(/^\//, ''); return up + (/\.(webp|png|jpe?g|svg|gif|avif)$/i.test(r) ? AV(r) : r); };
 // Fond du hero : vidéo en boucle (si fournie) sinon photo. Sur mobile / économie de données, la vidéo n'est pas chargée (seule l'image s'affiche).
 function heroMedia(h, up) {
   const src = (u) => (/^https?:\/\//.test(u || '') ? u : asset(up, u));
@@ -473,7 +474,7 @@ function productPage(lang, p) {
 ${related.length ? `<section class="section section-tint"><div class="wrap"><div class="sec-head"><h2>${t.related}</h2><a class="link-arrow" href="${up}${route(lang, 'products')}">${t.backToProducts}${icon('arrow', 'ic flip')}</a></div><div class="p-grid">${related.map((x, i) => productCard(x, lang, up, catMap, i)).join('')}</div></div></section>` : ''}`;
   const mf = manufacturer(lang, p.manufacturer);
   const props = [p.npk && ['N-P-K', p.npk], p.formulation && [t.formulation, t.form_codes[p.formulation] || p.formulation], p.packaging && [t.packaging, p.packaging], p.crops && [t.crops, p.crops]].filter(Boolean);
-  const jsonld = { '@type': 'Product', '@id': abs(pagePath) + '#product', name: p.title, description: p.summary, url: abs(pagePath), sku: p.slug, image: gallery.map((g) => SITE_URL + g), brand: { '@type': 'Brand', name: 'BIGAGRI' },
+  const jsonld = { '@type': 'Product', '@id': abs(pagePath) + '#product', name: p.title, description: p.summary, url: abs(pagePath), sku: p.slug, image: gallery.map(absImg), brand: { '@type': 'Brand', name: 'BIGAGRI' },
     category: cat ? cat.title : undefined, manufacturer: mf ? { '@type': 'Organization', name: mf.title } : { '@id': ORG_ID },
     additionalProperty: props.map(([name, value]) => ({ '@type': 'PropertyValue', name, value })), inLanguage: lang };
   const desc = p.seo_description || [p.summary, cat && cat.title, p.crops && `${t.crops} : ${p.crops}`].filter(Boolean).join(' · ');
@@ -541,7 +542,7 @@ function articlePage(lang, n) {
   <div class="prose">${md(n.body)}</div>
   <a class="link-arrow" href="${up}${route(lang, 'news')}">${t.backToNews}${icon('arrow', 'ic flip')}</a>
 </div></article>`;
-  const jsonld = { '@type': 'NewsArticle', headline: n.title, description: n.summary, datePublished: n.date, dateModified: n.date, inLanguage: lang, url: abs(pagePath), mainEntityOfPage: abs(pagePath), image: n.image ? [SITE_URL + n.image] : [SITE_URL + '/assets/og.png'], author: { '@id': ORG_ID }, publisher: { '@type': 'Organization', '@id': ORG_ID, name: 'BIGAGRI', logo: { '@type': 'ImageObject', url: SITE_URL + '/assets/logo-bigagri.png' } } };
+  const jsonld = { '@type': 'NewsArticle', headline: n.title, description: n.summary, datePublished: n.date, dateModified: n.date, inLanguage: lang, url: abs(pagePath), mainEntityOfPage: abs(pagePath), image: n.image ? [absImg(n.image)] : [SITE_URL + '/assets/og.png'], author: { '@id': ORG_ID }, publisher: { '@type': 'Organization', '@id': ORG_ID, name: 'BIGAGRI', logo: { '@type': 'ImageObject', url: SITE_URL + '/assets/logo-bigagri.png' } } };
   return { pagePath, html: layout({ lang, pagePath, key: 'news', title: n.title, seoTitle: n.seo_title, description: n.seo_description || n.summary, body, alt: altFor('article', n.slug), ogImage: n.image, ogType: 'article', jsonld, crumbs: [[t.nav.news, route(lang, 'news')], [n.title, pagePath]] }) };
 }
 

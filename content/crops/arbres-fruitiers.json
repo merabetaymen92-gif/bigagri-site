@@ -3,7 +3,7 @@
     "title": "Arbres fruitiers",
     "group": "Arboriculture",
     "description": "Pommier, poirier, abricotier, olivier : floraison, nouaison et fermeté des fruits.",
-    "image": "/uploads/crops/arbres-fruitiers.svg",
+    "image": "https://images.unsplash.com/photo-1762189493245-e673499defde?auto=format&fit=crop&w=1200&h=760&q=80",
     "order": 6
   },
   "ar": {

@@ -3,7 +3,7 @@
     "title": "Palmier dattier",
     "group": "Arboriculture saharienne",
     "description": "Fertilisation adaptée aux sols sableux et salins des oasis pour la qualité des dattes.",
-    "image": "/uploads/crops/palmier-dattier.svg",
+    "image": "https://images.unsplash.com/photo-1757525473799-ce9a0319cef6?auto=format&fit=crop&w=1200&h=760&q=80",
     "order": 4
   },
   "ar": {

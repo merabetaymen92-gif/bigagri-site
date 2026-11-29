@@ -3,7 +3,7 @@
     "title": "Agrumes",
     "group": "Arboriculture",
     "description": "Correction de la chlorose, nouaison et calibre des oranges, clémentines et citrons.",
-    "image": "/uploads/crops/agrumes.svg",
+    "image": "https://images.unsplash.com/photo-1793291234193-962a2bb3dba0?auto=format&fit=crop&w=1200&h=760&q=80",
     "order": 3
   },
   "ar": {
