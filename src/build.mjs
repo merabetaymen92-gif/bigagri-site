@@ -229,7 +229,8 @@ function manufacturer(lang, slug) { const m = manufacturersRaw.find((x) => x.slu
 function productsSorted(lang) { return productsRaw.map((p) => ({ slug: p.slug, ...loc(p.raw, lang) })).filter((p) => p.visible !== false).sort((a, b) => (a.order || 99) - (b.order || 99) || a.title.localeCompare(b.title)); }
 function newsSorted(lang) { return newsRaw.map((n) => ({ slug: n.slug, ...loc(n.raw, lang) })).sort((a, b) => String(b.date).localeCompare(String(a.date))); }
 function catalogsSorted(lang) { return catalogsRaw.map((c) => ({ slug: c.slug, ...loc(c.raw, lang) })).sort((a, b) => (a.order || 99) - (b.order || 99)); }
-const asset = (up, p) => (p ? up + String(p).replace(/^\//, '') : '');
+// images : ?v=<empreinte> pour que le navigateur affiche tout de suite une photo remplacée
+const asset = (up, p) => { if (!p) return ''; const r = String(p).replace(/^\//, ''); return up + (/\.(webp|png|jpe?g|svg|gif|avif)$/i.test(r) ? AV(r) : r); };
 // Disponibilité affichée seulement si « Afficher la disponibilité » est coché dans Coordonnées & réglages.
 const SHOW_STATUS = settingsRaw.show_status === true;
 const statusPill = (st, lang) => !SHOW_STATUS ? '' : `<span class="pill pill-${esc(st)}"><i></i>${esc(T[lang].status[st] || st)}</span>`;
