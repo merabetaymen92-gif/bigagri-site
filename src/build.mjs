@@ -392,7 +392,7 @@ function productsPage(lang) {
   const t = T[lang]; const pagePath = route(lang, 'products'); const up = '../';
   const cats = categoriesSorted(lang); const catMap = Object.fromEntries(cats.map((c) => [c.slug, c]));
   const prods = productsSorted(lang);
-  const body = `${pageHead(t.nav.products, loc(pagesRaw.home, lang).hero_text)}
+  const body = `${pageHead(t.nav.products, loc(pagesRaw.home, lang).hero_text, '', loc(settingsRaw, lang).products_image)}
 <section class="section section-tight"><div class="wrap">
   <div class="filters" role="search">
     <div class="chips" role="group" aria-label="${t.category}">
@@ -422,7 +422,7 @@ function categoryPage(lang, c) {
   const prods = productsSorted(lang).filter((p) => p.category === c.slug);
   const crumbs = `<nav class="crumbs" aria-label="breadcrumb"><a href="${up}${route(lang, 'home')}">${t.nav.home}</a><span>/</span><a href="${up}${route(lang, 'products')}">${t.nav.products}</a></nav>`;
   const others = cats.filter((x) => x.slug !== c.slug);
-  const body = `${pageHead(c.title, c.description, crumbs)}
+  const body = `${pageHead(c.title, c.description, crumbs, loc(settingsRaw, lang).products_image)}
 <section class="section section-tight"><div class="wrap">
   <div class="p-grid">${prods.map((p, i) => productCard(p, lang, up, catMap, i)).join('')}</div>
   ${c.body ? `<div class="prose cat-body">${md(c.body)}</div>` : ''}
@@ -490,7 +490,7 @@ function cropCard(c, lang, up, i = 0) {
 
 function cropsPage(lang) {
   const t = T[lang]; const pagePath = route(lang, 'crops'); const up = '../';
-  const body = `${pageHead(t.cropsTitle, t.cropsIntro)}<section class="section"><div class="wrap"><div class="crop-grid">${cropsSorted(lang).map((c, i) => cropCard(c, lang, up, i)).join('')}</div></div></section>`;
+  const body = `${pageHead(t.cropsTitle, t.cropsIntro, '', loc(settingsRaw, lang).crops_image)}<section class="section"><div class="wrap"><div class="crop-grid">${cropsSorted(lang).map((c, i) => cropCard(c, lang, up, i)).join('')}</div></div></section>`;
   return { pagePath, html: layout({ lang, pagePath, key: 'crops', title: t.cropsTitle, description: t.cropsIntro, body, alt: altFor('crops') }) };
 }
 
@@ -511,7 +511,7 @@ function catalogsPage(lang) {
   const cats = categoriesSorted(lang); const catMap = Object.fromEntries(cats.map((c) => [c.slug, c]));
   const docs = catalogsSorted(lang);
   const sheets = productsSorted(lang).filter((p) => p.datasheet);
-  const body = `${pageHead(t.nav.catalogs, t.catalogsIntro)}
+  const body = `${pageHead(t.nav.catalogs, t.catalogsIntro, '', loc(settingsRaw, lang).catalogs_image)}
 <section class="section"><div class="wrap">
   <div class="doc-grid">${docs.map((d) => `<a class="doc-card" href="${asset(up, d.file)}" target="_blank" rel="noopener">
     <span class="doc-cover" aria-hidden="true"><b>BIGAGRI</b><span>${esc(d.year || '')}</span></span>
@@ -528,7 +528,7 @@ function newsPage(lang) {
   const t = T[lang]; const pagePath = route(lang, 'news'); const up = '../';
   const used = [...new Set(newsSorted(lang).map((n) => n.category).filter(Boolean))];
   const chips = used.length > 1 ? `<div class="chips news-chips" role="group"><button type="button" class="chip" data-news-cat="" aria-pressed="true">${t.allNews}</button>${used.map((c) => `<button type="button" class="chip" data-news-cat="${c}" aria-pressed="false">${esc(t.newsCats[c] || c)}</button>`).join('')}</div>` : '';
-  const body = `${pageHead(t.nav.news, t.newsIntro)}<section class="section"><div class="wrap">${chips}<div class="n-grid" id="n-grid">${newsSorted(lang).map((n, i) => newsCard(n, lang, up, i)).join('')}</div></div></section>`;
+  const body = `${pageHead(t.nav.news, t.newsIntro, '', loc(settingsRaw, lang).news_image)}<section class="section"><div class="wrap">${chips}<div class="n-grid" id="n-grid">${newsSorted(lang).map((n, i) => newsCard(n, lang, up, i)).join('')}</div></div></section>`;
   return { pagePath, html: layout({ lang, pagePath, key: 'news', title: t.nav.news, description: t.newsIntro, body, alt: altFor('news') }) };
 }
 

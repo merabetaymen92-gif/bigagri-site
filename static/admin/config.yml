@@ -334,3 +334,7 @@ collections:
           - { label: Texte du pied de page, name: footer_text, widget: text, i18n: true }
           - { label: "Photo de fond du pied de page (assombrie automatiquement)", name: footer_image, widget: image, required: false, i18n: false }
           - { label: "Photo d’en-tête de la page Contact", name: contact_image, widget: image, required: false, i18n: false }
+          - { label: "Photo d’en-tête – Produits et catégories", name: products_image, widget: image, required: false, i18n: false }
+          - { label: "Photo d’en-tête – Cultures", name: crops_image, widget: image, required: false, i18n: false }
+          - { label: "Photo d’en-tête – Catalogues", name: catalogs_image, widget: image, required: false, i18n: false }
+          - { label: "Photo d’en-tête – Actualités", name: news_image, widget: image, required: false, i18n: false }

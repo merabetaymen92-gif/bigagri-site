@@ -18,7 +18,11 @@
     "phone2_display": "023 22 03 34",
     "email2": "",
     "footer_image": "https://images.unsplash.com/photo-1560559383-338dc7faf062?auto=format&fit=crop&w=2400&q=80",
-    "contact_image": "https://images.unsplash.com/photo-1651592280602-37d79e75eee2?auto=format&fit=crop&w=2400&q=80"
+    "contact_image": "https://images.unsplash.com/photo-1651592280602-37d79e75eee2?auto=format&fit=crop&w=2400&q=80",
+    "products_image": "https://images.unsplash.com/photo-1624905918163-bd455354cfed?auto=format&fit=crop&w=2400&q=80",
+    "crops_image": "https://images.unsplash.com/photo-1545292470-391a7b77b8a2?auto=format&fit=crop&w=2400&q=80",
+    "catalogs_image": "https://images.unsplash.com/photo-1604660640971-db2432cb2e3a?auto=format&fit=crop&w=2400&q=80",
+    "news_image": "https://images.unsplash.com/photo-1630095829654-b734f5cb2b25?auto=format&fit=crop&w=2400&q=80"
   },
   "ar": {
     "tagline": "مدخلات فلاحية احترافية",
