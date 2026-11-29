@@ -199,7 +199,7 @@ td.num { color: var(--slate); }
 
 /* Pied de page avec photo + filtre noir transparent */
 .site-footer.foot-photo { position: relative; isolation: isolate; background: #111 var(--bg) center / cover no-repeat; color: rgba(255,255,255,.82); border-top: 0; }
-.site-footer.foot-photo::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,.78), rgba(0,0,0,.86)); }
+.site-footer.foot-photo::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,.6), rgba(0,0,0,.72)); }
 .foot-photo .foot-h { color: #fff; }
 .foot-photo .foot-list a, .foot-photo .foot-list span, .foot-photo p { color: rgba(255,255,255,.82); }
 .foot-photo .foot-list a:hover { color: var(--green); }
