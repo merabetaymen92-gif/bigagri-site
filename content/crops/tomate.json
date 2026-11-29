@@ -1,0 +1,19 @@
+{
+  "fr": {
+    "title": "Tomate",
+    "group": "Maraîchage",
+    "description": "Programmes de nutrition pour la tomate sous serre et de plein champ : enracinement, floraison, grossissement et qualité des fruits.",
+    "image": "/uploads/crops/tomate.svg",
+    "order": 1
+  },
+  "ar": {
+    "title": "الطماطم",
+    "group": "الخضروات",
+    "description": "برامج تغذية للطماطم في البيوت البلاستيكية وفي الحقل: تكوين الجذور، الإزهار، تضخم الثمار وجودتها."
+  },
+  "en": {
+    "title": "Tomato",
+    "group": "Vegetables",
+    "description": "Nutrition programmes for greenhouse and open-field tomato: rooting, flowering, fruit sizing and quality."
+  }
+}

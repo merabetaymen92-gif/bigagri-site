@@ -1,0 +1,255 @@
+{
+  "fr": {
+    "hero_eyebrow": "Nutrition végétale professionnelle",
+    "hero_title": "Des solutions de nutrition pour des cultures plus productives",
+    "hero_text": "BIGAGRI accompagne les agriculteurs, les distributeurs et les exploitations algériennes avec des engrais, biostimulants et correcteurs de carences de qualité professionnelle.",
+    "strengths": [
+      {
+        "title": "Gamme complète",
+        "text": "Hydrosolubles NPK, biostimulants, oligo-éléments, liquides et organiques."
+      },
+      {
+        "title": "Conseil technique",
+        "text": "Des ingénieurs agronomes pour construire vos programmes de fertilisation."
+      },
+      {
+        "title": "Disponibilité nationale",
+        "text": "Livraison aux distributeurs et exploitations dans toutes les wilayas."
+      },
+      {
+        "title": "Qualité contrôlée",
+        "text": "Fiches techniques et compositions garanties pour chaque produit."
+      }
+    ],
+    "catalog_title": "Catalogue et fiches techniques",
+    "catalog_text": "Téléchargez le catalogue complet et les fiches techniques de chaque produit.",
+    "cta_title": "Besoin d’un programme de fertilisation ?",
+    "cta_text": "Parlez à notre équipe technique : réponse rapide par téléphone ou WhatsApp.",
+    "services_title": "Nos services techniques",
+    "services_text": "Au-delà des produits, notre équipe accompagne chaque exploitation du diagnostic jusqu’au suivi de la récolte.",
+    "services": [
+      {
+        "icon": "search",
+        "title": "Diagnostic au champ",
+        "text": "Observation des cultures, analyse de sol et d’eau, identification des carences."
+      },
+      {
+        "icon": "doc",
+        "title": "Programmes de fertilisation",
+        "text": "Plans adaptés à la culture, au stade et au type de sol pour maximiser le rendement sans gaspillage."
+      },
+      {
+        "icon": "drop",
+        "title": "Conseils d’application",
+        "text": "Doses, moments et méthodes d’utilisation : fertigation, foliaire ou fond."
+      },
+      {
+        "icon": "leaf",
+        "title": "Suivi technique",
+        "text": "Visites régulières et ajustement du programme pendant toute la campagne."
+      }
+    ],
+    "stats": [
+      {
+        "value": "20+",
+        "label": "Produits au catalogue"
+      },
+      {
+        "value": "58",
+        "label": "Wilayas livrables"
+      },
+      {
+        "value": "00",
+        "label": "Agriculteurs accompagnés (à compléter)"
+      },
+      {
+        "value": "00",
+        "label": "Années d’expérience (à compléter)"
+      }
+    ],
+    "testimonials_title": "Ils nous font confiance",
+    "testimonials": [
+      {
+        "quote": "Témoignage d’exemple : le programme de fertigation proposé a amélioré le calibre de nos tomates dès la première campagne.",
+        "name": "Nom du client",
+        "role": "Maraîcher – Wilaya de Biskra"
+      },
+      {
+        "quote": "Témoignage d’exemple : produits de qualité constante et conseils techniques adaptés à notre sol calcaire.",
+        "name": "Nom du client",
+        "role": "Arboriculteur – Wilaya de Sétif"
+      },
+      {
+        "quote": "Témoignage d’exemple : une équipe disponible et des livraisons dans les délais pour notre réseau.",
+        "name": "Nom du client",
+        "role": "Distributeur – Wilaya de Mostaganem"
+      }
+    ]
+  },
+  "ar": {
+    "hero_eyebrow": "تغذية النبات الاحترافية",
+    "hero_title": "حلول تغذية لمحاصيل أكثر إنتاجاً",
+    "hero_text": "ترافق BIGAGRI الفلاحين والموزعين والمستثمرات الفلاحية في الجزائر بأسمدة ومنشطات حيوية ومصحّحات نقص ذات جودة احترافية.",
+    "strengths": [
+      {
+        "title": "تشكيلة كاملة",
+        "text": "أسمدة NPK ذوّابة، منشطات حيوية، عناصر صغرى، أسمدة سائلة وعضوية."
+      },
+      {
+        "title": "إرشاد تقني",
+        "text": "مهندسون زراعيون لإعداد برامج التسميد الخاصة بكم."
+      },
+      {
+        "title": "توفر وطني",
+        "text": "توصيل للموزعين والمستثمرات في كل الولايات."
+      },
+      {
+        "title": "جودة مراقبة",
+        "text": "بطاقات تقنية وتركيبات مضمونة لكل منتج."
+      }
+    ],
+    "catalog_title": "الكتالوج والبطاقات التقنية",
+    "catalog_text": "حمّلوا الكتالوج الكامل والبطاقة التقنية لكل منتج.",
+    "cta_title": "تحتاجون برنامج تسميد؟",
+    "cta_text": "تحدثوا مع فريقنا التقني: رد سريع عبر الهاتف أو واتساب.",
+    "services_title": "خدماتنا التقنية",
+    "services_text": "إلى جانب المنتجات، يرافق فريقنا كل مستثمرة من التشخيص إلى متابعة المحصول.",
+    "services": [
+      {
+        "title": "التشخيص الميداني",
+        "text": "معاينة المحاصيل، تحليل التربة والماء، وتحديد النقص."
+      },
+      {
+        "title": "برامج التسميد",
+        "text": "برامج ملائمة للمحصول والمرحلة ونوع التربة لرفع المردود دون تبذير."
+      },
+      {
+        "title": "نصائح الاستعمال",
+        "text": "الجرعات والتوقيت وطرق الاستعمال: بالري، رشاً ورقياً أو تسميداً أساسياً."
+      },
+      {
+        "title": "المتابعة التقنية",
+        "text": "زيارات منتظمة وتعديل البرنامج طوال الموسم."
+      }
+    ],
+    "stats": [
+      {
+        "value": "20+",
+        "label": "منتج في الكتالوج"
+      },
+      {
+        "value": "58",
+        "label": "ولاية للتوصيل"
+      },
+      {
+        "value": "00",
+        "label": "فلاح مرافَق (للإكمال)"
+      },
+      {
+        "value": "00",
+        "label": "سنوات خبرة (للإكمال)"
+      }
+    ],
+    "testimonials_title": "يثقون بنا",
+    "testimonials": [
+      {
+        "quote": "شهادة تجريبية: برنامج التسميد بالري حسّن حجم الطماطم من أول موسم.",
+        "name": "اسم الزبون",
+        "role": "منتج خضروات – ولاية بسكرة"
+      },
+      {
+        "quote": "شهادة تجريبية: منتجات بجودة ثابتة ونصائح تقنية ملائمة لتربتنا الكلسية.",
+        "name": "اسم الزبون",
+        "role": "منتج أشجار مثمرة – ولاية سطيف"
+      },
+      {
+        "quote": "شهادة تجريبية: فريق متوفر وتوصيل في الآجال لشبكتنا.",
+        "name": "اسم الزبون",
+        "role": "موزع – ولاية مستغانم"
+      }
+    ]
+  },
+  "en": {
+    "hero_eyebrow": "Professional plant nutrition",
+    "hero_title": "Nutrition solutions for more productive crops",
+    "hero_text": "BIGAGRI supports Algerian growers, distributors and farms with professional-grade fertilizers, biostimulants and deficiency correctors.",
+    "strengths": [
+      {
+        "title": "Complete range",
+        "text": "Water-soluble NPK, biostimulants, micronutrients, liquids and organics."
+      },
+      {
+        "title": "Technical advice",
+        "text": "Agronomists to build your fertilization programmes."
+      },
+      {
+        "title": "Nationwide supply",
+        "text": "Delivery to distributors and farms in every province."
+      },
+      {
+        "title": "Controlled quality",
+        "text": "Datasheets and guaranteed compositions for every product."
+      }
+    ],
+    "catalog_title": "Catalogue and datasheets",
+    "catalog_text": "Download the full catalogue and each product’s datasheet.",
+    "cta_title": "Need a fertilization programme?",
+    "cta_text": "Talk to our technical team: quick answers by phone or WhatsApp.",
+    "services_title": "Our technical services",
+    "services_text": "Beyond products, our team supports each farm from diagnosis to harvest follow-up.",
+    "services": [
+      {
+        "title": "Field diagnosis",
+        "text": "Crop observation, soil and water analysis, deficiency identification."
+      },
+      {
+        "title": "Fertilization programmes",
+        "text": "Plans suited to crop, stage and soil type to maximise yield without waste."
+      },
+      {
+        "title": "Application advice",
+        "text": "Rates, timing and methods: fertigation, foliar or base dressing."
+      },
+      {
+        "title": "Technical follow-up",
+        "text": "Regular visits and programme adjustments throughout the season."
+      }
+    ],
+    "stats": [
+      {
+        "value": "20+",
+        "label": "Products in the catalogue"
+      },
+      {
+        "value": "58",
+        "label": "Provinces served"
+      },
+      {
+        "value": "00",
+        "label": "Growers supported (to complete)"
+      },
+      {
+        "value": "00",
+        "label": "Years of experience (to complete)"
+      }
+    ],
+    "testimonials_title": "They trust us",
+    "testimonials": [
+      {
+        "quote": "Sample testimonial: the fertigation programme improved our tomato size from the first season.",
+        "name": "Client name",
+        "role": "Vegetable grower – Biskra"
+      },
+      {
+        "quote": "Sample testimonial: consistent product quality and advice suited to our calcareous soil.",
+        "name": "Client name",
+        "role": "Fruit grower – Sétif"
+      },
+      {
+        "quote": "Sample testimonial: a responsive team and on-time deliveries for our network.",
+        "name": "Client name",
+        "role": "Distributor – Mostaganem"
+      }
+    ]
+  }
+}

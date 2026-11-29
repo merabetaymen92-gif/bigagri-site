@@ -1,0 +1,16 @@
+{
+  "fr": {
+    "order": 4,
+    "icon": "flask",
+    "title": "Engrais liquides & foliaires",
+    "description": "Solutions liquides prêtes à l’emploi pour les stades clés de la culture."
+  },
+  "ar": {
+    "title": "الأسمدة السائلة والورقية",
+    "description": "محاليل سائلة جاهزة للاستعمال في المراحل الحاسمة للمحصول."
+  },
+  "en": {
+    "title": "Liquid & foliar fertilizers",
+    "description": "Ready-to-use liquid solutions for key crop stages."
+  }
+}

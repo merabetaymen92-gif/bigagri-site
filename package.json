@@ -1,0 +1,13 @@
+{
+  "name": "bigagri-site",
+  "private": true,
+  "type": "module",
+  "description": "Site web BIGAGRI (FR/AR/EN) – générateur statique sans dépendance + Decap CMS",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "preview": "node src/build.mjs --preview",
+    "serve": "node src/serve.mjs",
+    "cms": "npx decap-server"
+  },
+  "engines": { "node": ">=18" }
+}

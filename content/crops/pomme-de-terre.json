@@ -1,0 +1,19 @@
+{
+  "fr": {
+    "title": "Pomme de terre",
+    "group": "Maraîchage",
+    "description": "Nutrition équilibrée pour la tubérisation, le calibre et la conservation des tubercules.",
+    "image": "/uploads/crops/pomme-de-terre.svg",
+    "order": 2
+  },
+  "ar": {
+    "title": "البطاطا",
+    "group": "الخضروات",
+    "description": "تغذية متوازنة لتكوين الدرنات وحجمها وحفظها."
+  },
+  "en": {
+    "title": "Potato",
+    "group": "Vegetables",
+    "description": "Balanced nutrition for tuber set, size and storage."
+  }
+}

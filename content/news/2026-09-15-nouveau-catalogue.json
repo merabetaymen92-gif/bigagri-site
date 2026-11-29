@@ -1,0 +1,20 @@
+{
+  "fr": {
+    "date": "2026-09-15",
+    "image": "/uploads/news/catalog.svg",
+    "title": "Le nouveau catalogue BIGAGRI est disponible",
+    "summary": "Téléchargez le catalogue complet de la saison avec fiches techniques et doses.",
+    "body": "Le catalogue regroupe toute la gamme avec compositions, doses recommandées et conditionnements.\n\n**Exemple d’actualité.**",
+    "category": "produits"
+  },
+  "ar": {
+    "title": "كتالوج BIGAGRI الجديد متوفر",
+    "summary": "حمّلوا الكتالوج الكامل للموسم مع البطاقات التقنية والجرعات.",
+    "body": "يجمع الكتالوج كامل التشكيلة مع التركيبات والجرعات الموصى بها والتعبئة.\n\n**خبر تجريبي.**"
+  },
+  "en": {
+    "title": "The new BIGAGRI catalogue is out",
+    "summary": "Download the full season catalogue with datasheets and rates.",
+    "body": "The catalogue covers the whole range with compositions, recommended rates and pack sizes.\n\n**Sample news item.**"
+  }
+}

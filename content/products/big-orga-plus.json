@@ -1,0 +1,84 @@
+{
+  "fr": {
+    "title": "BIG Orga Plus",
+    "summary": "Engrais organique granulé pour la fumure de fond et l’enrichissement du sol.",
+    "crops": "Arboriculture, maraîchage, palmier dattier",
+    "body": "Granulés faciles à épandre, à incorporer avant plantation ou au pied des arbres.",
+    "dosage": [
+      {
+        "application": "Fumure de fond",
+        "dose": "1 à 2 t/ha"
+      },
+      {
+        "application": "Arbre adulte",
+        "dose": "2 à 5 kg par arbre"
+      }
+    ],
+    "category": "amendements-organiques",
+    "status": "sur-commande",
+    "featured": false,
+    "order": 12,
+    "npk": "",
+    "image": "/uploads/products/big-orga-plus.svg",
+    "datasheet": "/uploads/docs/fiche-big-orga-plus.pdf",
+    "packaging": "25 kg · 50 kg",
+    "composition": [
+      {
+        "element": "Matière organique",
+        "value": "65 %"
+      },
+      {
+        "element": "N",
+        "value": "3 %"
+      },
+      {
+        "element": "P₂O₅",
+        "value": "3 %"
+      },
+      {
+        "element": "K₂O",
+        "value": "3 %"
+      }
+    ],
+    "crops_list": [
+      "palmier-dattier",
+      "arbres-fruitiers"
+    ],
+    "formulation": "GR",
+    "manufacturer": "bigagri",
+    "visible": true,
+    "new": false
+  },
+  "ar": {
+    "title": "BIG Orga Plus",
+    "summary": "سماد عضوي محبّب للتسميد الأساسي وإغناء التربة.",
+    "crops": "الأشجار المثمرة، الخضروات، النخيل",
+    "body": "حبيبات سهلة النثر، تُخلط بالتربة قبل الغرس أو توضع حول الأشجار.",
+    "dosage": [
+      {
+        "application": "التسميد الأساسي",
+        "dose": "1 إلى 2 طن/هكتار"
+      },
+      {
+        "application": "شجرة بالغة",
+        "dose": "2 إلى 5 كغ لكل شجرة"
+      }
+    ]
+  },
+  "en": {
+    "title": "BIG Orga Plus",
+    "summary": "Granulated organic fertilizer for base dressing and soil enrichment.",
+    "crops": "Orchards, vegetables, date palm",
+    "body": "Easy-to-spread granules, incorporated before planting or around trees.",
+    "dosage": [
+      {
+        "application": "Base dressing",
+        "dose": "1 to 2 t/ha"
+      },
+      {
+        "application": "Mature tree",
+        "dose": "2 to 5 kg per tree"
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="BIG Amino 80">
+<rect width="400" height="400" fill="#EEF5DF"/>
+<circle cx="330" cy="70" r="120" fill="#5C8A1F" opacity=".08"/>
+<rect x="160" y="58" width="80" height="34" rx="6" fill="#5C8A1F"/>
+<path d="M150 96h100v18c34 10 52 34 52 62v170a26 26 0 0 1-26 26H124a26 26 0 0 1-26-26V176c0-28 18-52 52-62z" fill="#fff" stroke="#5C8A1F" stroke-width="6"/>
+<text x="200" y="196" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="30" fill="#5C8A1F">BIG</text>
+<text x="200" y="232" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="22" fill="#1b2a22">Amino 80</text>
+<rect x="140" y="252" width="120" height="30" rx="15" fill="#5C8A1F"/>
+<text x="200" y="273" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="15" fill="#fff">80 %</text>
+<text x="200" y="384" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#5C8A1F" opacity=".8">PHOTO À REMPLACER</text>
+</svg>

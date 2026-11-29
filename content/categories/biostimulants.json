@@ -1,0 +1,16 @@
+{
+  "fr": {
+    "order": 2,
+    "icon": "leaf",
+    "title": "Biostimulants",
+    "description": "Acides aminés et extraits d’algues pour la vigueur et la résistance au stress."
+  },
+  "ar": {
+    "title": "المنشطات الحيوية",
+    "description": "أحماض أمينية ومستخلصات طحالب لتقوية النبات ومقاومة الإجهاد."
+  },
+  "en": {
+    "title": "Biostimulants",
+    "description": "Amino acids and seaweed extracts for vigour and stress tolerance."
+  }
+}

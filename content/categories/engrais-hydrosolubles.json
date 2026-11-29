@@ -1,0 +1,16 @@
+{
+  "fr": {
+    "order": 1,
+    "icon": "drop",
+    "title": "Engrais hydrosolubles NPK",
+    "description": "Formules NPK cristallines pour la fertigation et l’application foliaire."
+  },
+  "ar": {
+    "title": "الأسمدة الذوّابة NPK",
+    "description": "تركيبات NPK بلورية للتسميد بالري والرش الورقي."
+  },
+  "en": {
+    "title": "Water-soluble NPK fertilizers",
+    "description": "Crystalline NPK formulas for fertigation and foliar feeding."
+  }
+}

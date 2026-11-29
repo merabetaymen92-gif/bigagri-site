@@ -1,0 +1,77 @@
+{
+  "fr": {
+    "title": "BIG Start 12-61-0",
+    "summary": "Phosphate monoammonique très pur pour l’enracinement et la reprise après plantation.",
+    "crops": "Maraîchage, pépinières, arboriculture",
+    "body": "Riche en phosphore, il favorise un démarrage rapide et un système racinaire dense.",
+    "dosage": [
+      {
+        "application": "Fertigation",
+        "dose": "2 à 4 kg/ha par apport"
+      },
+      {
+        "application": "Démarrage",
+        "dose": "1 à 1,5 g/L"
+      }
+    ],
+    "category": "engrais-hydrosolubles",
+    "status": "disponible",
+    "featured": false,
+    "order": 2,
+    "npk": "12-61-0",
+    "image": "/uploads/products/big-start-12-61-0.svg",
+    "datasheet": "/uploads/docs/fiche-big-start-12-61-0.pdf",
+    "packaging": "1 kg · 25 kg",
+    "composition": [
+      {
+        "element": "N ammoniacal",
+        "value": "12 %"
+      },
+      {
+        "element": "P₂O₅",
+        "value": "61 %"
+      }
+    ],
+    "crops_list": [
+      "tomate",
+      "pomme-de-terre",
+      "arbres-fruitiers"
+    ],
+    "formulation": "SP",
+    "manufacturer": "partenaire-europe",
+    "visible": true,
+    "new": false
+  },
+  "ar": {
+    "title": "BIG Start 12-61-0",
+    "summary": "فوسفات أحادي الأمونيوم عالي النقاوة لتكوين الجذور وبعد الغرس.",
+    "crops": "الخضروات، المشاتل، الأشجار المثمرة",
+    "body": "غني بالفوسفور، يساعد على انطلاقة سريعة ومجموع جذري كثيف.",
+    "dosage": [
+      {
+        "application": "التسميد بالري",
+        "dose": "2 إلى 4 كغ/هكتار في كل دفعة"
+      },
+      {
+        "application": "الانطلاق",
+        "dose": "1 إلى 1.5 غ/لتر"
+      }
+    ]
+  },
+  "en": {
+    "title": "BIG Start 12-61-0",
+    "summary": "High-purity monoammonium phosphate for rooting and post-planting establishment.",
+    "crops": "Vegetables, nurseries, orchards",
+    "body": "Rich in phosphorus, it supports a fast start and a dense root system.",
+    "dosage": [
+      {
+        "application": "Fertigation",
+        "dose": "2 to 4 kg/ha per application"
+      },
+      {
+        "application": "Starter",
+        "dose": "1 to 1.5 g/L"
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "fr": {
+    "title": "BIG Zinc-Manganèse",
+    "summary": "Correcteur liquide zinc et manganèse pour céréales, arboriculture et maraîchage.",
+    "crops": "Blé, orge, agrumes, olivier, maraîchage",
+    "body": "Améliore la photosynthèse et le tallage des céréales.",
+    "dosage": [
+      {
+        "application": "Pulvérisation foliaire",
+        "dose": "2 à 3 L/ha"
+      }
+    ],
+    "category": "engrais-liquides",
+    "status": "rupture",
+    "featured": false,
+    "order": 10,
+    "npk": "",
+    "image": "/uploads/products/big-zinc-manganese.svg",
+    "datasheet": "/uploads/docs/fiche-big-zinc-manganese.pdf",
+    "packaging": "1 L · 5 L",
+    "composition": [
+      {
+        "element": "Zn",
+        "value": "4 %"
+      },
+      {
+        "element": "Mn",
+        "value": "4 %"
+      },
+      {
+        "element": "N",
+        "value": "3 %"
+      }
+    ],
+    "crops_list": [
+      "cereales",
+      "agrumes",
+      "arbres-fruitiers"
+    ],
+    "formulation": "SL",
+    "manufacturer": "bigagri",
+    "visible": true,
+    "new": false
+  },
+  "ar": {
+    "title": "BIG Zinc-Manganèse",
+    "summary": "مصحّح سائل للزنك والمنغنيز للحبوب والأشجار والخضروات.",
+    "crops": "القمح، الشعير، الحمضيات، الزيتون، الخضروات",
+    "body": "يحسّن التمثيل الضوئي وتفرّع الحبوب.",
+    "dosage": [
+      {
+        "application": "الرش الورقي",
+        "dose": "2 إلى 3 لتر/هكتار"
+      }
+    ]
+  },
+  "en": {
+    "title": "BIG Zinc-Manganèse",
+    "summary": "Liquid zinc and manganese corrector for cereals, orchards and vegetables.",
+    "crops": "Wheat, barley, citrus, olive, vegetables",
+    "body": "Improves photosynthesis and tillering in cereals.",
+    "dosage": [
+      {
+        "application": "Foliar spray",
+        "dose": "2 to 3 L/ha"
+      }
+    ]
+  }
+}

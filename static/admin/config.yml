@@ -1,0 +1,324 @@
+# Tableau de bord BIGAGRI (Decap CMS) – https://decapcms.org/docs/
+# Chaque enregistrement crée un commit Git : historique complet et sauvegarde automatique.
+backend:
+  name: github
+  repo: merabetaymen92-gif/bigagri-site # à changer lors du transfert vers le compte BIGAGRI
+  branch: main
+  # base_url = adresse du site, ajoutée automatiquement par admin/index.html
+  auth_endpoint: api/auth # functions/api/auth.js (connexion GitHub via Cloudflare)
+local_backend: true # développement local : npx decap-server
+site_url: https://bigagri-dz.com
+display_url: https://bigagri-dz.com
+logo:
+  src: ../assets/admin-logo.svg
+  show_in_header: true
+locale: fr
+media_folder: static/uploads
+public_folder: /uploads
+
+i18n:
+  structure: single_file
+  locales: [fr, ar, en]
+  default_locale: fr
+
+collections:
+  - name: products
+    label: Produits
+    editor: { preview: false }
+    label_singular: Produit
+    description: Ajoutez, modifiez ou supprimez les produits. Remplissez le français, puis les onglets Arabe et Anglais.
+    folder: content/products
+    format: json
+    create: true
+    delete: true
+    i18n: true
+    slug: "{{slug}}"
+    summary: "{{title}} · {{status}}"
+    sortable_fields: [order, title, status]
+    view_filters:
+      - { label: Disponible, field: status, pattern: "^disponible$" }
+      - { label: Sur commande, field: status, pattern: "^sur-commande$" }
+      - { label: Rupture temporaire, field: status, pattern: "^rupture$" }
+      - { label: Produits phares, field: featured, pattern: true }
+    view_groups:
+      - { label: Catégorie, field: category }
+    fields:
+      - { label: Nom du produit, name: title, widget: string, i18n: true }
+      - { label: Catégorie, name: category, widget: relation, collection: categories, value_field: "{{slug}}", search_fields: [title], display_fields: [title], i18n: duplicate }
+      - label: Disponibilité
+        name: status
+        editor: { preview: false }
+        widget: select
+        default: disponible
+        i18n: duplicate
+        options:
+          - { label: Disponible, value: disponible }
+          - { label: Sur commande, value: sur-commande }
+          - { label: Rupture temporaire, value: rupture }
+      - { label: Produit visible sur le site, name: visible, widget: boolean, default: true, required: false, i18n: duplicate, hint: "Décocher pour cacher le produit sans le supprimer" }
+      - { label: Badge « Nouveau », name: new, widget: boolean, default: false, required: false, i18n: duplicate }
+      - { label: Cultures recommandées, name: crops_list, widget: relation, collection: crops, value_field: "{{slug}}", search_fields: [title], display_fields: [title], multiple: true, required: false, i18n: duplicate }
+      - { label: Fabricant, name: manufacturer, widget: relation, collection: manufacturers, value_field: "{{slug}}", search_fields: [title], display_fields: [title], required: false, i18n: duplicate }
+      - label: Formulation
+        name: formulation
+        editor: { preview: false }
+        widget: select
+        required: false
+        i18n: duplicate
+        options:
+          - { label: Concentré soluble (SL), value: SL }
+          - { label: Poudre soluble (SP), value: SP }
+          - { label: Granulés solubles (SG), value: SG }
+          - { label: Granulés dispersibles (WG), value: WG }
+          - { label: Granulés (GR), value: GR }
+          - { label: Suspension concentrée (SC), value: SC }
+          - { label: Liquide (L), value: L }
+          - { label: Concentré émulsionnable (EC), value: EC }
+      - { label: Produit phare (affiché sur l’accueil), name: featured, widget: boolean, default: false, required: false, i18n: duplicate }
+      - { label: Ordre d’affichage, name: order, widget: number, value_type: int, default: 50, required: false, i18n: duplicate, hint: "Plus petit = affiché en premier" }
+      - { label: Formule N-P-K (ex. 20-20-20), name: npk, widget: string, required: false, i18n: duplicate }
+      - { label: Photo principale, name: image, widget: image, i18n: duplicate, hint: "Format carré conseillé (1000 × 1000 px)" }
+      - { label: Photos supplémentaires, name: gallery, widget: list, field: { label: Photo, name: photo, widget: image }, required: false, i18n: false }
+      - { label: Résumé (2 lignes), name: summary, widget: text, i18n: true }
+      - { label: Cultures, name: crops, widget: string, required: false, i18n: true }
+      - label: Composition garantie
+        name: composition
+        editor: { preview: false }
+        widget: list
+        required: false
+        i18n: false
+        summary: "{{fields.element}} : {{fields.value}}"
+        fields:
+          - { label: Élément, name: element, widget: string }
+          - { label: Teneur, name: value, widget: string }
+      - label: Doses recommandées
+        name: dosage
+        editor: { preview: false }
+        widget: list
+        required: false
+        i18n: true
+        summary: "{{fields.application}} : {{fields.dose}}"
+        fields:
+          - { label: Application, name: application, widget: string }
+          - { label: Dose, name: dose, widget: string }
+      - { label: Conditionnement, name: packaging, widget: string, required: false, i18n: duplicate, hint: "ex. 1 kg · 10 kg · 25 kg" }
+      - { label: Description détaillée, name: body, widget: markdown, required: false, i18n: true, buttons: [bold, link, heading-two, bulleted-list], editor_components: [] }
+      - { label: Fiche technique (PDF), name: datasheet, widget: file, required: false, i18n: duplicate, media_folder: /static/uploads/docs, public_folder: /uploads/docs }
+
+  - name: categories
+    label: Catégories
+    editor: { preview: false }
+    label_singular: Catégorie
+    folder: content/categories
+    format: json
+    create: true
+    delete: true
+    i18n: true
+    slug: "{{slug}}"
+    sortable_fields: [order, title]
+    fields:
+      - { label: Nom, name: title, widget: string, i18n: true }
+      - { label: Description courte, name: description, widget: text, i18n: true }
+      - label: Icône
+        name: icon
+        editor: { preview: false }
+        widget: select
+        i18n: duplicate
+        default: leaf
+        options:
+          - { label: Goutte, value: drop }
+          - { label: Feuille, value: leaf }
+          - { label: Atome, value: atom }
+          - { label: Flacon, value: flask }
+          - { label: Sol / pousse, value: soil }
+      - { label: Ordre d’affichage, name: order, widget: number, value_type: int, default: 10, i18n: duplicate }
+
+  - name: crops
+    label: Cultures
+    editor: { preview: false }
+    label_singular: Culture
+    folder: content/crops
+    format: json
+    create: true
+    delete: true
+    i18n: true
+    slug: "{{slug}}"
+    sortable_fields: [order, title]
+    fields:
+      - { label: Nom de la culture, name: title, widget: string, i18n: true }
+      - { label: Groupe (ex. Maraîchage), name: group, widget: string, required: false, i18n: true }
+      - { label: Description, name: description, widget: text, i18n: true }
+      - { label: Image, name: image, widget: image, required: false, i18n: duplicate, media_folder: /static/uploads/crops, public_folder: /uploads/crops }
+      - { label: Ordre d’affichage, name: order, widget: number, value_type: int, default: 10, i18n: duplicate }
+
+  - name: manufacturers
+    label: Fabricants
+    editor: { preview: false }
+    label_singular: Fabricant
+    folder: content/manufacturers
+    format: json
+    create: true
+    delete: true
+    i18n: true
+    slug: "{{slug}}"
+    fields:
+      - { label: Nom, name: title, widget: string, i18n: duplicate }
+      - { label: Pays, name: country, widget: string, required: false, i18n: true }
+      - { label: Site web, name: website, widget: string, required: false, i18n: duplicate }
+
+  - name: catalogs
+    label: Catalogues PDF
+    editor: { preview: false }
+    label_singular: Catalogue
+    folder: content/catalogs
+    format: json
+    create: true
+    delete: true
+    i18n: true
+    slug: "{{slug}}"
+    fields:
+      - { label: Titre, name: title, widget: string, i18n: true }
+      - { label: Description, name: description, widget: text, required: false, i18n: true }
+      - { label: Fichier PDF, name: file, widget: file, i18n: duplicate, media_folder: /static/uploads/docs, public_folder: /uploads/docs }
+      - { label: Année / édition, name: year, widget: string, required: false, i18n: duplicate }
+      - { label: Ordre d’affichage, name: order, widget: number, value_type: int, default: 10, i18n: duplicate }
+
+  - name: news
+    label: Actualités
+    editor: { preview: false }
+    label_singular: Actualité
+    folder: content/news
+    format: json
+    create: true
+    delete: true
+    i18n: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{date}} · {{title}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: Titre, name: title, widget: string, i18n: true }
+      - { label: Date, name: date, widget: datetime, date_format: DD/MM/YYYY, time_format: false, format: YYYY-MM-DD, i18n: duplicate }
+      - label: Catégorie
+        name: category
+        editor: { preview: false }
+        widget: select
+        required: false
+        i18n: duplicate
+        options:
+          - { label: Évènements, value: evenement }
+          - { label: Conseils techniques, value: conseils }
+          - { label: Produits, value: produits }
+      - { label: Image, name: image, widget: image, required: false, i18n: duplicate, media_folder: /static/uploads/news, public_folder: /uploads/news }
+      - { label: Résumé, name: summary, widget: text, i18n: true }
+      - { label: Texte, name: body, widget: markdown, i18n: true, buttons: [bold, link, heading-two, bulleted-list], editor_components: [] }
+
+  - name: pages
+    label: Pages
+    editor: { preview: false }
+    i18n: true
+    files:
+      - label: Accueil
+        name: home
+        editor: { preview: false }
+        file: content/pages/home.json
+        format: json
+        i18n: true
+        fields:
+          - { label: Petit titre, name: hero_eyebrow, widget: string, i18n: true }
+          - { label: Titre principal, name: hero_title, widget: string, i18n: true }
+          - { label: Texte d’introduction, name: hero_text, widget: text, i18n: true }
+          - label: Points forts
+            name: strengths
+            widget: list
+            i18n: true
+            fields:
+              - { label: Titre, name: title, widget: string }
+              - { label: Texte, name: text, widget: text }
+          - { label: Services – titre, name: services_title, widget: string, i18n: true }
+          - { label: Services – introduction, name: services_text, widget: text, i18n: true }
+          - label: Services
+            name: services
+            widget: list
+            i18n: true
+            fields:
+              - { label: Icône (search, doc, drop, leaf, atom, flask, soil), name: icon, widget: string, required: false }
+              - { label: Titre, name: title, widget: string }
+              - { label: Texte, name: text, widget: text }
+          - label: Chiffres clés
+            name: stats
+            widget: list
+            i18n: true
+            summary: "{{fields.value}} {{fields.label}}"
+            fields:
+              - { label: Chiffre, name: value, widget: string }
+              - { label: Libellé, name: label, widget: string }
+          - { label: Témoignages – titre, name: testimonials_title, widget: string, i18n: true }
+          - label: Témoignages clients
+            name: testimonials
+            widget: list
+            i18n: true
+            summary: "{{fields.name}} – {{fields.role}}"
+            fields:
+              - { label: Témoignage, name: quote, widget: text }
+              - { label: Nom, name: name, widget: string }
+              - { label: Fonction / wilaya, name: role, widget: string }
+          - { label: Bandeau catalogue – titre, name: catalog_title, widget: string, i18n: true }
+          - { label: Bandeau catalogue – texte, name: catalog_text, widget: text, i18n: true }
+          - { label: Bandeau contact – titre, name: cta_title, widget: string, i18n: true }
+          - { label: Bandeau contact – texte, name: cta_text, widget: text, i18n: true }
+      - label: À propos
+        name: about
+        editor: { preview: false }
+        file: content/pages/about.json
+        format: json
+        i18n: true
+        fields:
+          - { label: Titre, name: title, widget: string, i18n: true }
+          - { label: Introduction, name: intro, widget: text, i18n: true }
+          - { label: Texte, name: body, widget: markdown, i18n: true, buttons: [bold, link, heading-two, bulleted-list], editor_components: [] }
+          - label: Valeurs
+            name: values
+            widget: list
+            i18n: true
+            fields:
+              - { label: Titre, name: title, widget: string }
+              - { label: Texte, name: text, widget: text }
+      - label: Mentions légales
+        name: legal
+        editor: { preview: false }
+        file: content/pages/legal.json
+        format: json
+        i18n: true
+        fields:
+          - { label: Titre, name: title, widget: string, i18n: true }
+          - { label: Texte, name: body, widget: markdown, i18n: true, buttons: [bold, link, heading-two, bulleted-list], editor_components: [] }
+
+  - name: settings
+    label: Coordonnées & réglages
+    editor: { preview: false }
+    i18n: true
+    files:
+      - label: Coordonnées de l’entreprise
+        name: site
+        editor: { preview: false }
+        file: content/settings/site.json
+        format: json
+        i18n: true
+        fields:
+          - { label: Nom de l’entreprise, name: company, widget: string, i18n: duplicate }
+          - { label: Slogan, name: tagline, widget: string, i18n: true }
+          - { label: Téléphone (format international, ex. +213555000000), name: phone, widget: string, i18n: duplicate }
+          - { label: Téléphone affiché, name: phone_display, widget: string, i18n: duplicate }
+          - { label: Numéro WhatsApp (chiffres seulement, ex. 213555000000), name: whatsapp, widget: string, i18n: duplicate }
+          - { label: Email, name: email, widget: string, i18n: duplicate }
+          - { label: Téléphone 2 (optionnel, format international), name: phone2, widget: string, required: false, i18n: duplicate }
+          - { label: Téléphone 2 affiché, name: phone2_display, widget: string, required: false, i18n: duplicate }
+          - { label: Email 2 (optionnel), name: email2, widget: string, required: false, i18n: duplicate }
+          - { label: Adresse, name: address, widget: string, i18n: true }
+          - { label: Adresse du dépôt (optionnel), name: depot_address, widget: string, required: false, i18n: true }
+          - { label: Horaires, name: hours, widget: string, i18n: true }
+          - { label: Recherche Google Maps (adresse ou coordonnées), name: map_query, widget: string, i18n: duplicate }
+          - { label: Facebook (lien), name: facebook, widget: string, required: false, i18n: duplicate }
+          - { label: Instagram (lien), name: instagram, widget: string, required: false, i18n: duplicate }
+          - { label: LinkedIn (lien), name: linkedin, widget: string, required: false, i18n: duplicate }
+          - { label: Texte du pied de page, name: footer_text, widget: text, i18n: true }

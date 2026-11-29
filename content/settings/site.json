@@ -1,0 +1,35 @@
+{
+  "fr": {
+    "company": "BIGAGRI",
+    "tagline": "Solutions de nutrition végétale",
+    "phone": "+213000000000",
+    "phone_display": "+213 (0)00 00 00 00",
+    "whatsapp": "213000000000",
+    "email": "contact@bigagri-dz.com",
+    "address": "Adresse à compléter, Algérie",
+    "hours": "Dimanche – Jeudi, 8 h 30 – 17 h",
+    "map_query": "Alger, Algérie",
+    "facebook": "https://www.facebook.com/",
+    "instagram": "https://www.instagram.com/",
+    "linkedin": "",
+    "footer_text": "Engrais, biostimulants et correcteurs de carences pour l’agriculture professionnelle en Algérie.",
+    "depot_address": "Dépôt : adresse à compléter, Algérie",
+    "phone2": "",
+    "phone2_display": "",
+    "email2": ""
+  },
+  "ar": {
+    "tagline": "حلول تغذية النبات",
+    "address": "العنوان للإكمال، الجزائر",
+    "hours": "الأحد – الخميس، 8:30 – 17:00",
+    "footer_text": "أسمدة ومنشطات حيوية ومصحّحات نقص للفلاحة الاحترافية في الجزائر.",
+    "depot_address": "المستودع: العنوان للإكمال، الجزائر"
+  },
+  "en": {
+    "tagline": "Plant nutrition solutions",
+    "address": "Address to complete, Algeria",
+    "hours": "Sunday – Thursday, 8:30 am – 5 pm",
+    "footer_text": "Fertilizers, biostimulants and deficiency correctors for professional agriculture in Algeria.",
+    "depot_address": "Warehouse: address to complete, Algeria"
+  }
+}

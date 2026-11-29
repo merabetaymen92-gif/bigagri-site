@@ -1,0 +1,16 @@
+{
+  "fr": {
+    "order": 5,
+    "icon": "soil",
+    "title": "Amendements & organiques",
+    "description": "Acides humiques et engrais organiques pour la vie et la structure du sol."
+  },
+  "ar": {
+    "title": "محسّنات التربة والأسمدة العضوية",
+    "description": "أحماض هيوميك وأسمدة عضوية لحياة التربة وبنيتها."
+  },
+  "en": {
+    "title": "Soil conditioners & organics",
+    "description": "Humic acids and organic fertilizers for soil life and structure."
+  }
+}

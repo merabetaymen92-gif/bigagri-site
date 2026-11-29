@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="BIG Fruit 15-5-30">
+<rect width="400" height="400" fill="#E4F1E7"/>
+<circle cx="330" cy="70" r="120" fill="#1E6B45" opacity=".08"/>
+<path d="M104 64h192l14 30-6 250q-96 14-208 0L90 94z" fill="#fff" stroke="#1E6B45" stroke-width="6"/>
+<path d="M104 64h192l14 30H90z" fill="#1E6B45"/>
+<text x="200" y="196" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="30" fill="#1E6B45">BIG</text>
+<text x="200" y="232" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="17" fill="#1b2a22">Fruit 15-5-30</text>
+<rect x="140" y="252" width="120" height="30" rx="15" fill="#1E6B45"/>
+<text x="200" y="273" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="15" fill="#fff">15-5-30</text>
+<text x="200" y="384" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#1E6B45" opacity=".8">PHOTO À REMPLACER</text>
+</svg>

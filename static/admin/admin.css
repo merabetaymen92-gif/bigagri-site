@@ -1,0 +1,96 @@
+/* BIGAGRI – habillage du tableau de bord Decap CMS aux couleurs du site.
+   Decap génère des classes « css-xxxx-NomDuComposant » : on cible le nom du composant. */
+:root { --g: #5BB947; --gd: #059652; --sl: #5F687B; --ink: #444; --line: #ECEEF1; --sprout: #EAF6E7; }
+
+body, button, input, textarea, select, [class*="-container"] { font-family: 'Roboto', system-ui, 'Segoe UI', Arial, sans-serif !important; }
+body { background: #F6F8F5 !important; color: var(--ink); }
+input, textarea, [contenteditable="true"] { unicode-bidi: plaintext; text-align: start; }
+::selection { background: rgba(91,185,71,.25); }
+
+/* titres */
+[class*="SidebarHeading"], [class*="CollectionTopHeading"], [class*="EntryHeading"] {
+  font-family: 'Raleway', sans-serif !important; font-weight: 800 !important; color: var(--sl) !important; letter-spacing: .01em;
+}
+[class*="SidebarHeading"] { text-transform: uppercase; font-size: 18px !important; }
+
+/* barre du haut */
+[class*="-AppHeader-css"] { box-shadow: 0 1px 0 var(--line), 0 8px 28px rgba(95,104,123,.06) !important; }
+[class*="AppHeaderNavLink"], [class*="AppHeaderSiteLink"], [class*="AppHeaderTestRepoIndicator"] { font-family: 'Ubuntu', 'Roboto', sans-serif !important; font-weight: 500 !important; }
+[class*="AppHeaderNavLink"] { color: var(--ink) !important; position: relative; }
+[class*="AppHeaderNavLink"]:hover, [class*="AppHeaderNavLink"].header-link-active,
+[class*="AppHeaderNavLink"]:hover *, [class*="AppHeaderNavLink"].header-link-active * { color: var(--g) !important; }
+[class*="AppHeaderNavLink"].header-link-active::after { content: ""; position: absolute; left: 18px; right: 18px; bottom: 6px; height: 2px; border-radius: 2px; background: var(--g); }
+[class*="AppHeaderSiteLink"]:hover { color: var(--g) !important; }
+[class*="AppHeaderLogo"] img, [class*="AppHeaderContent"] img[alt*="ogo"] { max-height: 34px; }
+
+/* boutons principaux en vert */
+[class*="AppHeaderQuickNewButton"], [class*="CollectionTopNewButton"], [class*="LoginButton"], [class*="PublishButton"],
+[class*="-SaveButton"] {
+  background: var(--g) !important; color: #fff !important; border-radius: 999px !important;
+  box-shadow: 0 6px 16px rgba(91,185,71,.28) !important; font-weight: 600 !important; transition: background .2s, transform .2s !important;
+}
+[class*="AppHeaderQuickNewButton"]:hover, [class*="CollectionTopNewButton"]:hover, [class*="LoginButton"]:hover, [class*="PublishButton"]:hover,
+[class*="-SaveButton"]:hover { background: var(--gd) !important; transform: translateY(-1px); }
+[class*="DeleteButton"] { border-radius: 999px !important; }
+[class*="BackStatus"] { border-radius: 999px !important; }
+
+/* panneau gauche */
+[class*="-card-card"] { border-radius: 14px !important; border: 1px solid var(--line) !important; box-shadow: 0 4px 20px rgba(95,104,123,.06) !important; }
+[class*="SidebarNavLink"] { border-radius: 0 10px 10px 0; margin-right: 10px; transition: background .2s, color .2s; }
+[class*="SidebarNavLink"]:hover, [class*="SidebarNavLink"]:hover * { color: var(--g) !important; }
+.sidebar-active, .sidebar-active * { color: var(--gd) !important; }
+.sidebar-active { background: var(--sprout) !important; border-left-color: var(--g) !important; font-weight: 600; }
+[class*="SearchInput"]:focus { box-shadow: inset 0 0 0 2px var(--g) !important; }
+
+/* liste des contenus */
+[class*="ListCard-card"] { transition: border-color .2s, box-shadow .2s, transform .2s; }
+[class*="ListCard-card"]:hover { border-color: rgba(91,185,71,.45) !important; box-shadow: 0 12px 30px rgba(95,104,123,.12) !important; transform: translateY(-2px); }
+[class*="ListCardTitle"] { color: var(--sl) !important; font-weight: 500; }
+[class*="CollectionTopDescription"] { color: #6B6B6B !important; }
+[class*="ViewControlsButton"] svg { color: inherit; }
+
+/* formulaires */
+[class*="FieldLabel"] { border-radius: 6px 6px 0 0 !important; letter-spacing: .04em; }
+[class*="ControlContainer"]:focus-within > [class*="ControlTopbar"] [class*="FieldLabel"],
+[class*="ControlContainer"]:focus-within > [class*="FieldLabel"] { background: var(--g) !important; color: #fff !important; }
+[class*="ControlContainer"] input:focus, [class*="ControlContainer"] textarea:focus,
+[class*="ControlContainer"]:focus-within [class*="-control"] { border-color: var(--g) !important; }
+[class*="ControlContainer"] input, [class*="ControlContainer"] textarea { border-radius: 0 8px 8px 8px !important; }
+[class*="LocaleButton"] { border-radius: 999px !important; background: var(--sprout) !important; color: var(--gd) !important; font-weight: 600 !important; }
+[class*="FileWidgetButton"]:not([class*="Remove"]) { background: var(--sprout) !important; color: var(--gd) !important; }
+[class*="AddButton"] { color: var(--gd) !important; }
+[class*="ToolbarContainer"] [class*="BackCollection"] { color: var(--sl) !important; font-weight: 500; }
+
+/* page de connexion */
+[class*="StyledAuthenticationPage"] { background: radial-gradient(circle at 50% 30%, #FFFFFF 0%, #F1F8EE 55%, #E5F2E0 100%) !important; }
+[class*="StyledAuthenticationPage"] [class*="LoginButton"] { padding: 0 34px !important; height: 44px !important; font-size: 15px !important; }
+[class*="CustomLogoIcon"] img, [class*="StyledAuthenticationPage"] img { max-width: 300px; height: auto; }
+[class*="GoBackButtonStyle"]:hover { color: var(--g) !important; }
+
+/* logo BIGAGRI dans la barre du haut */
+[class*="AppHeaderLogo"] { display: flex; align-items: center; padding-left: 18px; padding-right: 18px; margin-right: 6px; border-right: 1px solid var(--line); }
+[class*="AppHeaderLogo"] img { padding: 0 !important; width: 144px !important; height: 30px !important; object-fit: contain; max-width: none !important; max-height: none !important; }
+
+/* page de connexion : logo BIGAGRI à la place de celui de Decap */
+[class*="StyledAuthenticationPage"] [class*="PageLogoIcon"], [class*="StyledAuthenticationPage"] [class*="CustomLogoIcon"],
+[class*="StyledAuthenticationPage"] > span:first-child { display: none !important; }
+[class*="StyledAuthenticationPage"]::before { content: ""; display: block; width: 300px; height: 63px; background: url(../assets/admin-logo.svg) center / contain no-repeat; }
+[class*="StyledAuthenticationPage"]::after { content: "Tableau de bord · لوحة التحكم"; order: 2; margin-top: -30px; color: #6B6B6B; font: 500 15px 'Roboto', 'Cairo', sans-serif; }
+[class*="StyledAuthenticationPage"] > button { order: 1; }
+
+
+/* éléments encore bleus -> vert */
+[class*="ToggleContainer"][aria-checked="true"] [class*="ToggleBackground"] { background-color: var(--g) !important; }
+[class*="EditorToggle"] { color: var(--g) !important; }
+[class*="ViewControlsButton"] { color: #A4AAB6; }
+[class*="ViewControlsButton"]:hover { color: var(--g); }
+[class*="-multiValue"] { background: var(--sprout) !important; border-radius: 6px !important; }
+[class*="-multiValue"] div { color: var(--gd) !important; }
+[class*="-option"][class*="isSelected"], [class*="-option"][aria-selected="true"] { background: var(--g) !important; }
+a[class*="TestRepoIndicator"]:hover { color: var(--g) !important; }
+
+/* page de connexion GitHub (en ligne) : ordre logo > bouton > texte > retour */
+[class*="StyledAuthenticationPage"] > a { order: 3; }
+[class*="StyledAuthenticationPage"] > [class*="NetlifyCreditIcon"] { order: 4; opacity: .6; }
+[class*="LoginButtonIcon"] svg, [class*="LoginButtonIcon"] svg path { fill: #fff !important; }
+[class*="LoginButtonIcon"] { background: transparent !important; }

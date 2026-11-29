@@ -1,0 +1,17 @@
+{
+  "fr": {
+    "order": 1,
+    "year": "2026",
+    "file": "/uploads/docs/catalogue-general-bigagri.pdf",
+    "title": "Catalogue général BIGAGRI",
+    "description": "Toute la gamme : compositions, doses et conditionnements."
+  },
+  "ar": {
+    "title": "الكتالوج العام BIGAGRI",
+    "description": "كامل التشكيلة: التركيبات، الجرعات والتعبئة."
+  },
+  "en": {
+    "title": "BIGAGRI general catalogue",
+    "description": "The whole range: compositions, rates and pack sizes."
+  }
+}

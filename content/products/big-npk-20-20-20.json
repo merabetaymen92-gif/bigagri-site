@@ -1,0 +1,86 @@
+{
+  "fr": {
+    "title": "BIG NPK 20-20-20",
+    "summary": "Engrais équilibré pour la croissance végétative, totalement soluble, enrichi en oligo-éléments.",
+    "crops": "Maraîchage, arboriculture, céréales, cultures sous serre",
+    "body": "Formule polyvalente utilisée pendant les phases de croissance active. Sa solubilité totale permet une utilisation sans risque de colmatage des goutteurs.",
+    "dosage": [
+      {
+        "application": "Fertigation",
+        "dose": "3 à 5 kg/ha par apport"
+      },
+      {
+        "application": "Pulvérisation foliaire",
+        "dose": "2 à 3 g/L"
+      }
+    ],
+    "category": "engrais-hydrosolubles",
+    "status": "disponible",
+    "featured": true,
+    "order": 1,
+    "npk": "20-20-20",
+    "image": "/uploads/products/big-npk-20-20-20.svg",
+    "datasheet": "/uploads/docs/fiche-big-npk-20-20-20.pdf",
+    "packaging": "1 kg · 10 kg · 25 kg",
+    "composition": [
+      {
+        "element": "N total",
+        "value": "20 %"
+      },
+      {
+        "element": "P₂O₅",
+        "value": "20 %"
+      },
+      {
+        "element": "K₂O",
+        "value": "20 %"
+      },
+      {
+        "element": "Oligo-éléments chélatés (EDTA)",
+        "value": "Fe, Mn, Zn, Cu, B, Mo"
+      }
+    ],
+    "crops_list": [
+      "tomate",
+      "pomme-de-terre",
+      "cereales",
+      "arbres-fruitiers"
+    ],
+    "formulation": "SP",
+    "manufacturer": "bigagri",
+    "visible": true,
+    "new": true
+  },
+  "ar": {
+    "title": "BIG NPK 20-20-20",
+    "summary": "سماد متوازن للنمو الخضري، ذوّاب كلياً ومدعّم بالعناصر الصغرى.",
+    "crops": "الخضروات، الأشجار المثمرة، الحبوب، البيوت البلاستيكية",
+    "body": "تركيبة متعددة الاستعمالات خلال مراحل النمو النشط. ذوبانه الكامل يسمح باستعماله دون انسداد المنقطات.",
+    "dosage": [
+      {
+        "application": "التسميد بالري",
+        "dose": "3 إلى 5 كغ/هكتار في كل دفعة"
+      },
+      {
+        "application": "الرش الورقي",
+        "dose": "2 إلى 3 غ/لتر"
+      }
+    ]
+  },
+  "en": {
+    "title": "BIG NPK 20-20-20",
+    "summary": "Balanced fertilizer for vegetative growth, fully soluble, enriched with micronutrients.",
+    "crops": "Vegetables, orchards, cereals, greenhouse crops",
+    "body": "Versatile formula used during active growth stages. Full solubility means no risk of dripper clogging.",
+    "dosage": [
+      {
+        "application": "Fertigation",
+        "dose": "3 to 5 kg/ha per application"
+      },
+      {
+        "application": "Foliar spray",
+        "dose": "2 to 3 g/L"
+      }
+    ]
+  }
+}

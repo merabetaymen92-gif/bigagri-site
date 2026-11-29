@@ -1,0 +1,19 @@
+{
+  "fr": {
+    "title": "Agrumes",
+    "group": "Arboriculture",
+    "description": "Correction de la chlorose, nouaison et calibre des oranges, clémentines et citrons.",
+    "image": "/uploads/crops/agrumes.svg",
+    "order": 3
+  },
+  "ar": {
+    "title": "الحمضيات",
+    "group": "الأشجار المثمرة",
+    "description": "علاج الاصفرار، العقد وحجم ثمار البرتقال والمندرين والليمون."
+  },
+  "en": {
+    "title": "Citrus",
+    "group": "Orchards",
+    "description": "Chlorosis correction, fruit set and size for oranges, clementines and lemons."
+  }
+}

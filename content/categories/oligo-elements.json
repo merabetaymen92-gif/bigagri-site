@@ -1,0 +1,16 @@
+{
+  "fr": {
+    "order": 3,
+    "icon": "atom",
+    "title": "Oligo-éléments & correcteurs",
+    "description": "Chélates de fer, zinc, manganèse et mélanges pour corriger les carences."
+  },
+  "ar": {
+    "title": "العناصر الصغرى ومصحّحات النقص",
+    "description": "مخلّبات الحديد والزنك والمنغنيز وخلطات لعلاج النقص."
+  },
+  "en": {
+    "title": "Micronutrients & correctors",
+    "description": "Iron, zinc and manganese chelates and blends to correct deficiencies."
+  }
+}

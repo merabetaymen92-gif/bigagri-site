@@ -1,0 +1,20 @@
+{
+  "fr": {
+    "date": "2026-11-10",
+    "image": "/uploads/news/event.svg",
+    "title": "BIGAGRI au salon professionnel de l’agriculture",
+    "summary": "Retrouvez notre équipe technique sur notre stand pour découvrir la gamme nutrition végétale.",
+    "body": "Notre équipe a présenté la gamme de nutrition végétale et échangé avec les agriculteurs et distributeurs venus de plusieurs wilayas.\n\n**Exemple d’actualité** : remplacez ce texte par le compte rendu réel depuis le tableau de bord.",
+    "category": "evenement"
+  },
+  "ar": {
+    "title": "BIGAGRI في المعرض المهني للفلاحة",
+    "summary": "التقوا بفريقنا التقني في جناحنا لاكتشاف تشكيلة تغذية النبات.",
+    "body": "قدّم فريقنا تشكيلة تغذية النبات وتبادل الحديث مع الفلاحين والموزعين القادمين من عدة ولايات.\n\n**خبر تجريبي**: استبدلوا هذا النص بالتقرير الحقيقي من لوحة التحكم."
+  },
+  "en": {
+    "title": "BIGAGRI at the professional agriculture fair",
+    "summary": "Meet our technical team at our stand to discover the plant nutrition range.",
+    "body": "Our team presented the plant nutrition range and met growers and distributors from several provinces.\n\n**Sample news item**: replace this text with the real report from the dashboard."
+  }
+}

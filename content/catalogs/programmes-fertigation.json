@@ -1,0 +1,17 @@
+{
+  "fr": {
+    "order": 2,
+    "year": "2026",
+    "file": "/uploads/docs/programmes-fertigation.pdf",
+    "title": "Programmes de fertigation par culture",
+    "description": "Tomate, pomme de terre, agrumes, palmier dattier : programmes types."
+  },
+  "ar": {
+    "title": "برامج التسميد بالري حسب المحصول",
+    "description": "الطماطم، البطاطا، الحمضيات، النخيل: برامج نموذجية."
+  },
+  "en": {
+    "title": "Fertigation programmes by crop",
+    "description": "Tomato, potato, citrus, date palm: standard programmes."
+  }
+}

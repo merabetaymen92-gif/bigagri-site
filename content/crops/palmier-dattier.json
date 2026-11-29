@@ -1,0 +1,19 @@
+{
+  "fr": {
+    "title": "Palmier dattier",
+    "group": "Arboriculture saharienne",
+    "description": "Fertilisation adaptée aux sols sableux et salins des oasis pour la qualité des dattes.",
+    "image": "/uploads/crops/palmier-dattier.svg",
+    "order": 4
+  },
+  "ar": {
+    "title": "النخيل",
+    "group": "الأشجار الصحراوية",
+    "description": "تسميد ملائم للأتربة الرملية والمالحة في الواحات لجودة التمور."
+  },
+  "en": {
+    "title": "Date palm",
+    "group": "Desert orchards",
+    "description": "Fertilization suited to sandy, saline oasis soils for date quality."
+  }
+}

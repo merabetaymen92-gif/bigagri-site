@@ -1,0 +1,19 @@
+{
+  "fr": {
+    "title": "Arbres fruitiers",
+    "group": "Arboriculture",
+    "description": "Pommier, poirier, abricotier, olivier : floraison, nouaison et fermeté des fruits.",
+    "image": "/uploads/crops/arbres-fruitiers.svg",
+    "order": 6
+  },
+  "ar": {
+    "title": "الأشجار المثمرة",
+    "group": "الأشجار المثمرة",
+    "description": "التفاح، الإجاص، المشمش، الزيتون: الإزهار، العقد وصلابة الثمار."
+  },
+  "en": {
+    "title": "Fruit trees",
+    "group": "Orchards",
+    "description": "Apple, pear, apricot, olive: flowering, fruit set and firmness."
+  }
+}

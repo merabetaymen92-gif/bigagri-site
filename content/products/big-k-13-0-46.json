@@ -1,0 +1,78 @@
+{
+  "fr": {
+    "title": "BIG K 13-0-46",
+    "summary": "Nitrate de potassium pour le grossissement, la coloration et la qualité des fruits.",
+    "crops": "Tomate, agrumes, pastèque, pomme de terre, palmier dattier",
+    "body": "Apport de potassium immédiatement assimilable pendant la floraison et le grossissement.",
+    "dosage": [
+      {
+        "application": "Fertigation",
+        "dose": "5 à 10 kg/ha par apport"
+      },
+      {
+        "application": "Pulvérisation foliaire",
+        "dose": "5 g/L"
+      }
+    ],
+    "category": "engrais-hydrosolubles",
+    "status": "sur-commande",
+    "featured": false,
+    "order": 3,
+    "npk": "13-0-46",
+    "image": "/uploads/products/big-k-13-0-46.svg",
+    "datasheet": "/uploads/docs/fiche-big-k-13-0-46.pdf",
+    "packaging": "25 kg",
+    "composition": [
+      {
+        "element": "N nitrique",
+        "value": "13 %"
+      },
+      {
+        "element": "K₂O",
+        "value": "46 %"
+      }
+    ],
+    "crops_list": [
+      "tomate",
+      "agrumes",
+      "pomme-de-terre",
+      "palmier-dattier"
+    ],
+    "formulation": "SP",
+    "manufacturer": "partenaire-europe",
+    "visible": true,
+    "new": false
+  },
+  "ar": {
+    "title": "BIG K 13-0-46",
+    "summary": "نترات البوتاسيوم لتضخيم الثمار وتلوينها وتحسين جودتها.",
+    "crops": "الطماطم، الحمضيات، البطيخ، البطاطا، النخيل",
+    "body": "مصدر بوتاسيوم سريع الامتصاص خلال الإزهار وتضخم الثمار.",
+    "dosage": [
+      {
+        "application": "التسميد بالري",
+        "dose": "5 إلى 10 كغ/هكتار في كل دفعة"
+      },
+      {
+        "application": "الرش الورقي",
+        "dose": "5 غ/لتر"
+      }
+    ]
+  },
+  "en": {
+    "title": "BIG K 13-0-46",
+    "summary": "Potassium nitrate for fruit sizing, colouring and quality.",
+    "crops": "Tomato, citrus, watermelon, potato, date palm",
+    "body": "Readily available potassium during flowering and fruit sizing.",
+    "dosage": [
+      {
+        "application": "Fertigation",
+        "dose": "5 to 10 kg/ha per application"
+      },
+      {
+        "application": "Foliar spray",
+        "dose": "5 g/L"
+      }
+    ]
+  }
+}

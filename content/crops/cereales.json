@@ -1,0 +1,19 @@
+{
+  "fr": {
+    "title": "Céréales",
+    "group": "Grandes cultures",
+    "description": "Blé et orge : tallage, montaison et remplissage du grain.",
+    "image": "/uploads/crops/cereales.svg",
+    "order": 5
+  },
+  "ar": {
+    "title": "الحبوب",
+    "group": "المحاصيل الكبرى",
+    "description": "القمح والشعير: التفرع، الصعود وامتلاء الحبة."
+  },
+  "en": {
+    "title": "Cereals",
+    "group": "Field crops",
+    "description": "Wheat and barley: tillering, stem elongation and grain fill."
+  }
+}

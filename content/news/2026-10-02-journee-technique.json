@@ -1,0 +1,20 @@
+{
+  "fr": {
+    "date": "2026-10-02",
+    "image": "/uploads/news/field.svg",
+    "title": "Journée technique : fertigation de la tomate sous serre",
+    "summary": "Démonstration au champ des programmes de fertigation et de biostimulation.",
+    "body": "Une journée de démonstration a été organisée avec des producteurs de tomate sous serre : programme de fertigation, correction des carences en calcium et usage des biostimulants.\n\n**Exemple d’actualité.**",
+    "category": "conseils"
+  },
+  "ar": {
+    "title": "يوم تقني: التسميد بالري للطماطم المحمية",
+    "summary": "عرض ميداني لبرامج التسميد بالري والتنشيط الحيوي.",
+    "body": "نُظّم يوم إرشادي مع منتجي الطماطم في البيوت البلاستيكية: برنامج التسميد بالري، علاج نقص الكالسيوم واستعمال المنشطات الحيوية.\n\n**خبر تجريبي.**"
+  },
+  "en": {
+    "title": "Field day: greenhouse tomato fertigation",
+    "summary": "On-farm demonstration of fertigation and biostimulation programmes.",
+    "body": "A demonstration day was held with greenhouse tomato growers: fertigation programme, calcium deficiency correction and biostimulant use.\n\n**Sample news item.**"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "fr": {
+    "title": "BIG Cal-B",
+    "summary": "Calcium et bore liquides contre la nécrose apicale et pour la fermeté des fruits.",
+    "crops": "Tomate, poivron, pomme, fraise, agrumes",
+    "body": "Prévient le cul noir de la tomate et améliore la conservation après récolte.",
+    "dosage": [
+      {
+        "application": "Pulvérisation foliaire",
+        "dose": "2 à 3 mL/L"
+      },
+      {
+        "application": "Fertigation",
+        "dose": "5 à 10 L/ha"
+      }
+    ],
+    "category": "engrais-liquides",
+    "status": "disponible",
+    "featured": true,
+    "order": 9,
+    "npk": "",
+    "image": "/uploads/products/big-cal-b.svg",
+    "datasheet": "/uploads/docs/fiche-big-cal-b.pdf",
+    "packaging": "1 L · 5 L · 20 L",
+    "composition": [
+      {
+        "element": "CaO",
+        "value": "15 %"
+      },
+      {
+        "element": "Bore (B)",
+        "value": "0,5 %"
+      },
+      {
+        "element": "N",
+        "value": "8 %"
+      }
+    ],
+    "crops_list": [
+      "tomate",
+      "arbres-fruitiers",
+      "agrumes"
+    ],
+    "formulation": "SL",
+    "manufacturer": "bigagri",
+    "visible": true,
+    "new": false
+  },
+  "ar": {
+    "title": "BIG Cal-B",
+    "summary": "كالسيوم وبورون سائل ضد تعفن الطرف الزهري ولصلابة الثمار.",
+    "crops": "الطماطم، الفلفل، التفاح، الفراولة، الحمضيات",
+    "body": "يقي من تعفن قاعدة ثمار الطماطم ويحسّن الحفظ بعد الجني.",
+    "dosage": [
+      {
+        "application": "الرش الورقي",
+        "dose": "2 إلى 3 مل/لتر"
+      },
+      {
+        "application": "التسميد بالري",
+        "dose": "5 إلى 10 لتر/هكتار"
+      }
+    ]
+  },
+  "en": {
+    "title": "BIG Cal-B",
+    "summary": "Liquid calcium and boron against blossom-end rot and for firmer fruit.",
+    "crops": "Tomato, pepper, apple, strawberry, citrus",
+    "body": "Prevents blossom-end rot in tomato and improves post-harvest storage.",
+    "dosage": [
+      {
+        "application": "Foliar spray",
+        "dose": "2 to 3 mL/L"
+      },
+      {
+        "application": "Fertigation",
+        "dose": "5 to 10 L/ha"
+      }
+    ]
+  }
+}

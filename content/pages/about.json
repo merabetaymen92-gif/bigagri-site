@@ -1,0 +1,59 @@
+{
+  "fr": {
+    "title": "À propos de BIGAGRI",
+    "intro": "BIGAGRI est une société algérienne spécialisée dans les solutions de nutrition végétale et les produits agricoles professionnels.",
+    "body": "## Notre mission\nAider les agriculteurs à produire plus et mieux grâce à une nutrition adaptée à chaque culture, chaque sol et chaque stade.\n\n## Notre approche\n- Des produits sélectionnés pour leur qualité et leur solubilité\n- Un accompagnement technique sur le terrain\n- Un réseau de distributeurs partenaires\n\n**Texte d’exemple** : remplacez-le par la présentation officielle de BIGAGRI depuis le tableau de bord.",
+    "values": [
+      {
+        "title": "Expertise",
+        "text": "Une équipe d’agronomes au service des producteurs."
+      },
+      {
+        "title": "Proximité",
+        "text": "Présents sur le terrain, à l’écoute des besoins."
+      },
+      {
+        "title": "Fiabilité",
+        "text": "Des compositions garanties et des stocks suivis."
+      }
+    ]
+  },
+  "ar": {
+    "title": "من نحن",
+    "intro": "BIGAGRI شركة جزائرية متخصصة في حلول تغذية النبات والمنتجات الفلاحية الاحترافية.",
+    "body": "## مهمتنا\nمساعدة الفلاحين على إنتاج أكثر وأفضل بفضل تغذية ملائمة لكل محصول وكل تربة وكل مرحلة.\n\n## مقاربتنا\n- منتجات مختارة لجودتها وقابليتها للذوبان\n- مرافقة تقنية في الميدان\n- شبكة من الموزعين الشركاء\n\n**نص تجريبي**: استبدلوه بالتقديم الرسمي لـ BIGAGRI من لوحة التحكم.",
+    "values": [
+      {
+        "title": "الخبرة",
+        "text": "فريق من المهندسين الزراعيين في خدمة المنتجين."
+      },
+      {
+        "title": "القرب",
+        "text": "حاضرون في الميدان ومصغون للاحتياجات."
+      },
+      {
+        "title": "الموثوقية",
+        "text": "تركيبات مضمونة ومخزون متابع."
+      }
+    ]
+  },
+  "en": {
+    "title": "About BIGAGRI",
+    "intro": "BIGAGRI is an Algerian company specialised in plant nutrition solutions and professional agricultural products.",
+    "body": "## Our mission\nHelp growers produce more and better with nutrition suited to each crop, soil and growth stage.\n\n## Our approach\n- Products selected for quality and solubility\n- On-farm technical support\n- A network of partner distributors\n\n**Sample text**: replace it with BIGAGRI’s official presentation from the dashboard.",
+    "values": [
+      {
+        "title": "Expertise",
+        "text": "A team of agronomists serving growers."
+      },
+      {
+        "title": "Proximity",
+        "text": "In the field, listening to needs."
+      },
+      {
+        "title": "Reliability",
+        "text": "Guaranteed compositions and monitored stock."
+      }
+    ]
+  }
+}
