@@ -74,7 +74,7 @@ input, textarea, [contenteditable="true"] { unicode-bidi: plaintext; text-align:
 /* page de connexion : logo BIGAGRI à la place de celui de Decap */
 [class*="StyledAuthenticationPage"] [class*="PageLogoIcon"], [class*="StyledAuthenticationPage"] [class*="CustomLogoIcon"],
 [class*="StyledAuthenticationPage"] > span:first-child { display: none !important; }
-[class*="StyledAuthenticationPage"]::before { content: ""; display: block; width: 300px; height: 63px; background: url(../assets/admin-logo.svg) center / contain no-repeat; }
+[class*="StyledAuthenticationPage"]::before { content: ""; display: block; width: 300px; height: 63px; background: url(../assets/logo-bigagri.png) center / contain no-repeat; }
 [class*="StyledAuthenticationPage"]::after { content: "Tableau de bord · لوحة التحكم"; order: 2; margin-top: -30px; color: #6B6B6B; font: 500 15px 'Roboto', 'Cairo', sans-serif; }
 [class*="StyledAuthenticationPage"] > button { order: 1; }
 

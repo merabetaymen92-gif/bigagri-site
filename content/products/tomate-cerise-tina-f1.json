@@ -1,0 +1,39 @@
+{
+  "fr": {
+    "title": "Tomate cerise Tina F1",
+    "summary": "Semence hybride F1 de tomate cerise.",
+    "crops": "",
+    "body": "Composition, doses et fiche technique sur demande.",
+    "dosage": [],
+    "category": "semences",
+    "status": "disponible",
+    "featured": false,
+    "order": 109,
+    "npk": "",
+    "image": "/uploads/products/tomate-cerise-tina-f1.webp",
+    "datasheet": "",
+    "packaging": "",
+    "composition": [],
+    "crops_list": [
+      "tomate"
+    ],
+    "formulation": "",
+    "manufacturer": "yuksel-tohum",
+    "visible": true,
+    "new": false
+  },
+  "ar": {
+    "title": "Tomate cerise Tina F1",
+    "summary": "بذور طماطم كرزية هجينة F1.",
+    "crops": "",
+    "body": "التركيبة والجرعات والبطاقة التقنية عند الطلب.",
+    "dosage": []
+  },
+  "en": {
+    "title": "Tomate cerise Tina F1",
+    "summary": "F1 hybrid cherry tomato seed.",
+    "crops": "",
+    "body": "Composition, rates and data sheet on request.",
+    "dosage": []
+  }
+}

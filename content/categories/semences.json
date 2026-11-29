@@ -1,0 +1,16 @@
+{
+  "fr": {
+    "order": 1,
+    "icon": "seed",
+    "title": "Semences maraîchères",
+    "description": "Semences hybrides F1 de tomate, poivron, melon, pastèque et aubergine, de semenciers reconnus."
+  },
+  "ar": {
+    "title": "البذور",
+    "description": "بذور هجينة F1 للطماطم والفلفل والبطيخ والدلاع والباذنجان من منتجين معروفين."
+  },
+  "en": {
+    "title": "Vegetable seeds",
+    "description": "F1 hybrid seeds of tomato, pepper, melon, watermelon and aubergine from recognised seed houses."
+  }
+}

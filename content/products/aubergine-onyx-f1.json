@@ -1,0 +1,37 @@
+{
+  "fr": {
+    "title": "Aubergine Onyx F1",
+    "summary": "Semence hybride F1 de aubergine.",
+    "crops": "",
+    "body": "Composition, doses et fiche technique sur demande.",
+    "dosage": [],
+    "category": "semences",
+    "status": "disponible",
+    "featured": false,
+    "order": 112,
+    "npk": "",
+    "image": "/uploads/products/aubergine-onyx-f1.webp",
+    "datasheet": "",
+    "packaging": "",
+    "composition": [],
+    "crops_list": [],
+    "formulation": "",
+    "manufacturer": "yuksel-tohum",
+    "visible": true,
+    "new": false
+  },
+  "ar": {
+    "title": "Aubergine Onyx F1",
+    "summary": "بذور باذنجان هجينة F1.",
+    "crops": "",
+    "body": "التركيبة والجرعات والبطاقة التقنية عند الطلب.",
+    "dosage": []
+  },
+  "en": {
+    "title": "Aubergine Onyx F1",
+    "summary": "F1 hybrid aubergine seed.",
+    "crops": "",
+    "body": "Composition, rates and data sheet on request.",
+    "dosage": []
+  }
+}

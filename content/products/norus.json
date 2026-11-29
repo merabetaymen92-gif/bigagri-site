@@ -1,0 +1,37 @@
+{
+  "fr": {
+    "title": "Norus",
+    "summary": "Engrais soluble pour la fertigation, en sac et en seau.",
+    "crops": "",
+    "body": "Composition, doses et fiche technique sur demande.",
+    "dosage": [],
+    "category": "engrais-hydrosolubles",
+    "status": "disponible",
+    "featured": false,
+    "order": 209,
+    "npk": "",
+    "image": "/uploads/products/norus.webp",
+    "datasheet": "",
+    "packaging": "Sac · Seau",
+    "composition": [],
+    "crops_list": [],
+    "formulation": "",
+    "manufacturer": "astrachem",
+    "visible": true,
+    "new": false
+  },
+  "ar": {
+    "title": "Norus",
+    "summary": "سماد ذوّاب للتسميد بالري، في كيس وسطل.",
+    "crops": "",
+    "body": "التركيبة والجرعات والبطاقة التقنية عند الطلب.",
+    "dosage": []
+  },
+  "en": {
+    "title": "Norus",
+    "summary": "Soluble fertilizer for fertigation, in bags and buckets.",
+    "crops": "",
+    "body": "Composition, rates and data sheet on request.",
+    "dosage": []
+  }
+}

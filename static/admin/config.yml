@@ -10,7 +10,7 @@ local_backend: true # développement local : npx decap-server
 site_url: https://bigagri-dz.com
 display_url: https://bigagri-dz.com
 logo:
-  src: ../assets/admin-logo.svg
+  src: ../assets/logo-bigagri.png
   show_in_header: true
 locale: fr
 media_folder: static/uploads
@@ -245,7 +245,7 @@ collections:
             widget: list
             i18n: true
             fields:
-              - { label: Icône (search, doc, drop, leaf, atom, flask, soil), name: icon, widget: string, required: false }
+              - { label: Icône (seed, drop, leaf, flask, shield, soil, pipe, atom, search, doc), name: icon, widget: string, required: false }
               - { label: Titre, name: title, widget: string }
               - { label: Texte, name: text, widget: text }
           - label: Chiffres clés

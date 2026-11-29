@@ -1,0 +1,37 @@
+{
+  "fr": {
+    "title": "IQ Root",
+    "summary": "Biostimulant pour l’enracinement et la reprise des jeunes plants.",
+    "crops": "",
+    "body": "Composition, doses et fiche technique sur demande.",
+    "dosage": [],
+    "category": "biostimulants",
+    "status": "disponible",
+    "featured": true,
+    "order": 301,
+    "npk": "",
+    "image": "/uploads/products/iq-root.webp",
+    "datasheet": "",
+    "packaging": "",
+    "composition": [],
+    "crops_list": [],
+    "formulation": "",
+    "manufacturer": "",
+    "visible": true,
+    "new": false
+  },
+  "ar": {
+    "title": "IQ Root",
+    "summary": "منشط حيوي لتكوين الجذور وانطلاق الشتلات.",
+    "crops": "",
+    "body": "التركيبة والجرعات والبطاقة التقنية عند الطلب.",
+    "dosage": []
+  },
+  "en": {
+    "title": "IQ Root",
+    "summary": "Biostimulant for rooting and transplant establishment.",
+    "crops": "",
+    "body": "Composition, rates and data sheet on request.",
+    "dosage": []
+  }
+}

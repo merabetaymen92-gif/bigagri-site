@@ -1,0 +1,37 @@
+{
+  "fr": {
+    "title": "Fertisol 12-12-36",
+    "summary": "Engrais NPK 100 % soluble dans l’eau, pour la fertigation et l’application foliaire.",
+    "crops": "",
+    "body": "Composition, doses et fiche technique sur demande.",
+    "dosage": [],
+    "category": "engrais-hydrosolubles",
+    "status": "disponible",
+    "featured": false,
+    "order": 203,
+    "npk": "12-12-36",
+    "image": "/uploads/products/fertisol-12-12-36.webp",
+    "datasheet": "",
+    "packaging": "",
+    "composition": [],
+    "crops_list": [],
+    "formulation": "",
+    "manufacturer": "",
+    "visible": true,
+    "new": false
+  },
+  "ar": {
+    "title": "Fertisol 12-12-36",
+    "summary": "سماد NPK ذوّاب 100٪ في الماء، للتسميد بالري والرش الورقي.",
+    "crops": "",
+    "body": "التركيبة والجرعات والبطاقة التقنية عند الطلب.",
+    "dosage": []
+  },
+  "en": {
+    "title": "Fertisol 12-12-36",
+    "summary": "100% water-soluble NPK fertilizer for fertigation and foliar application.",
+    "crops": "",
+    "body": "Composition, rates and data sheet on request.",
+    "dosage": []
+  }
+}

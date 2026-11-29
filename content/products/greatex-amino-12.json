@@ -1,0 +1,37 @@
+{
+  "fr": {
+    "title": "Greatex Amino 12",
+    "summary": "Biostimulant à base d’acides aminés pour la vigueur des cultures.",
+    "crops": "",
+    "body": "Composition, doses et fiche technique sur demande.",
+    "dosage": [],
+    "category": "biostimulants",
+    "status": "disponible",
+    "featured": false,
+    "order": 305,
+    "npk": "",
+    "image": "/uploads/products/greatex-amino-12.webp",
+    "datasheet": "",
+    "packaging": "",
+    "composition": [],
+    "crops_list": [],
+    "formulation": "",
+    "manufacturer": "",
+    "visible": true,
+    "new": false
+  },
+  "ar": {
+    "title": "Greatex Amino 12",
+    "summary": "منشط حيوي بالأحماض الأمينية لقوة المزروعات.",
+    "crops": "",
+    "body": "التركيبة والجرعات والبطاقة التقنية عند الطلب.",
+    "dosage": []
+  },
+  "en": {
+    "title": "Greatex Amino 12",
+    "summary": "Amino-acid biostimulant for crop vigour.",
+    "crops": "",
+    "body": "Composition, rates and data sheet on request.",
+    "dosage": []
+  }
+}

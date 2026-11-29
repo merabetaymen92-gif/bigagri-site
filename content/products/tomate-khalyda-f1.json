@@ -1,0 +1,39 @@
+{
+  "fr": {
+    "title": "Tomate Khalyda F1",
+    "summary": "Semence hybride F1 de tomate.",
+    "crops": "",
+    "body": "Composition, doses et fiche technique sur demande.",
+    "dosage": [],
+    "category": "semences",
+    "status": "disponible",
+    "featured": true,
+    "order": 101,
+    "npk": "",
+    "image": "/uploads/products/tomate-khalyda-f1.webp",
+    "datasheet": "",
+    "packaging": "",
+    "composition": [],
+    "crops_list": [
+      "tomate"
+    ],
+    "formulation": "",
+    "manufacturer": "syngenta",
+    "visible": true,
+    "new": false
+  },
+  "ar": {
+    "title": "Tomate Khalyda F1",
+    "summary": "بذور طماطم هجينة F1.",
+    "crops": "",
+    "body": "التركيبة والجرعات والبطاقة التقنية عند الطلب.",
+    "dosage": []
+  },
+  "en": {
+    "title": "Tomate Khalyda F1",
+    "summary": "F1 hybrid tomato seed.",
+    "crops": "",
+    "body": "Composition, rates and data sheet on request.",
+    "dosage": []
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "fr": {
+    "title": "IQ Liqpro",
+    "summary": "Produit liquide de la gamme IQ.",
+    "crops": "",
+    "body": "Composition, doses et fiche technique sur demande.",
+    "dosage": [],
+    "category": "biostimulants",
+    "status": "disponible",
+    "featured": false,
+    "order": 307,
+    "npk": "",
+    "image": "/uploads/products/iq-liqpro.webp",
+    "datasheet": "",
+    "packaging": "",
+    "composition": [],
+    "crops_list": [],
+    "formulation": "",
+    "manufacturer": "",
+    "visible": true,
+    "new": false
+  },
+  "ar": {
+    "title": "IQ Liqpro",
+    "summary": "منتج سائل من تشكيلة IQ.",
+    "crops": "",
+    "body": "التركيبة والجرعات والبطاقة التقنية عند الطلب.",
+    "dosage": []
+  },
+  "en": {
+    "title": "IQ Liqpro",
+    "summary": "Liquid product from the IQ range.",
+    "crops": "",
+    "body": "Composition, rates and data sheet on request.",
+    "dosage": []
+  }
+}

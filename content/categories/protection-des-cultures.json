@@ -1,0 +1,16 @@
+{
+  "fr": {
+    "order": 5,
+    "icon": "shield",
+    "title": "Protection des cultures",
+    "description": "Solutions pour la santé des plantes et la lutte contre les nématodes."
+  },
+  "ar": {
+    "title": "حماية المزروعات",
+    "description": "حلول لصحة النبات ومكافحة النيماتودا."
+  },
+  "en": {
+    "title": "Crop protection",
+    "description": "Solutions for plant health and nematode control."
+  }
+}

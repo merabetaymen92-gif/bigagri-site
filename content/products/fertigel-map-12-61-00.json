@@ -1,0 +1,37 @@
+{
+  "fr": {
+    "title": "Fertigel MAP 12-61-00",
+    "summary": "Engrais NPK en gel, 100 % soluble dans l’eau, pour la fertigation.",
+    "crops": "",
+    "body": "Composition, doses et fiche technique sur demande.",
+    "dosage": [],
+    "category": "engrais-hydrosolubles",
+    "status": "disponible",
+    "featured": false,
+    "order": 207,
+    "npk": "12-61-0",
+    "image": "/uploads/products/fertigel-map-12-61-00.webp",
+    "datasheet": "",
+    "packaging": "5 kg · 20 kg",
+    "composition": [],
+    "crops_list": [],
+    "formulation": "",
+    "manufacturer": "",
+    "visible": true,
+    "new": false
+  },
+  "ar": {
+    "title": "Fertigel MAP 12-61-00",
+    "summary": "سماد NPK على شكل جل، ذوّاب 100٪ في الماء، للتسميد بالري.",
+    "crops": "",
+    "body": "التركيبة والجرعات والبطاقة التقنية عند الطلب.",
+    "dosage": []
+  },
+  "en": {
+    "title": "Fertigel MAP 12-61-00",
+    "summary": "NPK fertilizer in gel form, 100% water-soluble, for fertigation.",
+    "crops": "",
+    "body": "Composition, rates and data sheet on request.",
+    "dosage": []
+  }
+}

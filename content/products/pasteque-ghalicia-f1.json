@@ -1,0 +1,37 @@
+{
+  "fr": {
+    "title": "Pastèque Ghalicia F1",
+    "summary": "Semence hybride F1 de pastèque.",
+    "crops": "",
+    "body": "Composition, doses et fiche technique sur demande.",
+    "dosage": [],
+    "category": "semences",
+    "status": "disponible",
+    "featured": false,
+    "order": 102,
+    "npk": "",
+    "image": "/uploads/products/pasteque-ghalicia-f1.webp",
+    "datasheet": "",
+    "packaging": "",
+    "composition": [],
+    "crops_list": [],
+    "formulation": "",
+    "manufacturer": "syngenta",
+    "visible": true,
+    "new": false
+  },
+  "ar": {
+    "title": "Pastèque Ghalicia F1",
+    "summary": "بذور دلاع هجينة F1.",
+    "crops": "",
+    "body": "التركيبة والجرعات والبطاقة التقنية عند الطلب.",
+    "dosage": []
+  },
+  "en": {
+    "title": "Pastèque Ghalicia F1",
+    "summary": "F1 hybrid watermelon seed.",
+    "crops": "",
+    "body": "Composition, rates and data sheet on request.",
+    "dosage": []
+  }
+}

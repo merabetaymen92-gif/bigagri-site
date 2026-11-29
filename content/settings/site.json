@@ -1,35 +1,35 @@
 {
   "fr": {
     "company": "BIGAGRI",
-    "tagline": "Solutions de nutrition végétale",
-    "phone": "+213000000000",
-    "phone_display": "+213 (0)00 00 00 00",
-    "whatsapp": "213000000000",
+    "tagline": "Intrants agricoles professionnels",
+    "phone": "+213560909596",
+    "phone_display": "+213 560 90 95 96",
+    "whatsapp": "213560909596",
     "email": "contact@bigagri-dz.com",
-    "address": "Adresse à compléter, Algérie",
+    "address": "Cité Bridja, îlot de copropriété 79, section 03, Staouéli 16062, Alger",
     "hours": "Dimanche – Jeudi, 8 h 30 – 17 h",
-    "map_query": "Alger, Algérie",
-    "facebook": "https://www.facebook.com/",
-    "instagram": "https://www.instagram.com/",
-    "linkedin": "",
-    "footer_text": "Engrais, biostimulants et correcteurs de carences pour l’agriculture professionnelle en Algérie.",
-    "depot_address": "Dépôt : adresse à compléter, Algérie",
-    "phone2": "",
-    "phone2_display": "",
+    "map_query": "Cité Bridja Staouéli Alger",
+    "facebook": "https://www.facebook.com/p/BigAgri-100089822006001/",
+    "instagram": "",
+    "linkedin": "https://www.linkedin.com/company/bigagri",
+    "footer_text": "Semences, engrais, biostimulants, protection des cultures, tourbe et gaines d’irrigation pour l’agriculture professionnelle en Algérie.",
+    "depot_address": "",
+    "phone2": "+21323220334",
+    "phone2_display": "023 22 03 34",
     "email2": ""
   },
   "ar": {
-    "tagline": "حلول تغذية النبات",
-    "address": "العنوان للإكمال، الجزائر",
+    "tagline": "مدخلات فلاحية احترافية",
+    "address": "حي بريجة، ملكية مشتركة 79، القسم 03، سطاوالي 16062، الجزائر",
     "hours": "الأحد – الخميس، 8:30 – 17:00",
-    "footer_text": "أسمدة ومنشطات حيوية ومصحّحات نقص للفلاحة الاحترافية في الجزائر.",
-    "depot_address": "المستودع: العنوان للإكمال، الجزائر"
+    "footer_text": "بذور، أسمدة، منشطات حيوية، حماية المزروعات، خث وأنابيب ري للفلاحة الاحترافية في الجزائر.",
+    "depot_address": ""
   },
   "en": {
-    "tagline": "Plant nutrition solutions",
-    "address": "Address to complete, Algeria",
+    "tagline": "Professional agricultural inputs",
+    "address": "Cité Bridja, co-ownership block 79, section 03, Staouéli 16062, Algiers",
     "hours": "Sunday – Thursday, 8:30 am – 5 pm",
-    "footer_text": "Fertilizers, biostimulants and deficiency correctors for professional agriculture in Algeria.",
-    "depot_address": "Warehouse: address to complete, Algeria"
+    "footer_text": "Seeds, fertilizers, biostimulants, crop protection, peat and drip irrigation for professional agriculture in Algeria.",
+    "depot_address": ""
   }
 }

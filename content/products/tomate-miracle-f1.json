@@ -1,0 +1,39 @@
+{
+  "fr": {
+    "title": "Tomate Miracle F1",
+    "summary": "Semence hybride F1 de tomate.",
+    "crops": "",
+    "body": "Composition, doses et fiche technique sur demande.",
+    "dosage": [],
+    "category": "semences",
+    "status": "disponible",
+    "featured": false,
+    "order": 103,
+    "npk": "",
+    "image": "/uploads/products/tomate-miracle-f1.webp",
+    "datasheet": "",
+    "packaging": "",
+    "composition": [],
+    "crops_list": [
+      "tomate"
+    ],
+    "formulation": "",
+    "manufacturer": "graines-voltz",
+    "visible": true,
+    "new": false
+  },
+  "ar": {
+    "title": "Tomate Miracle F1",
+    "summary": "بذور طماطم هجينة F1.",
+    "crops": "",
+    "body": "التركيبة والجرعات والبطاقة التقنية عند الطلب.",
+    "dosage": []
+  },
+  "en": {
+    "title": "Tomate Miracle F1",
+    "summary": "F1 hybrid tomato seed.",
+    "crops": "",
+    "body": "Composition, rates and data sheet on request.",
+    "dosage": []
+  }
+}

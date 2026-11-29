@@ -1,0 +1,16 @@
+{
+  "fr": {
+    "order": 7,
+    "icon": "pipe",
+    "title": "Gaines & irrigation",
+    "description": "Gaines et tubes goutte-à-goutte pour le maraîchage et l’arboriculture."
+  },
+  "ar": {
+    "title": "أنابيب الري",
+    "description": "أنابيب وخراطيم الري بالتقطير للخضروات والأشجار."
+  },
+  "en": {
+    "title": "Drip irrigation",
+    "description": "Drip tapes and dripper lines for vegetables and orchards."
+  }
+}

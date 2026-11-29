@@ -1,0 +1,37 @@
+{
+  "fr": {
+    "title": "Calnit Mg",
+    "summary": "Engrais liquide à base de calcium et de magnésium.",
+    "crops": "",
+    "body": "Composition, doses et fiche technique sur demande.",
+    "dosage": [],
+    "category": "engrais-liquides",
+    "status": "disponible",
+    "featured": false,
+    "order": 401,
+    "npk": "",
+    "image": "/uploads/products/calnit-mg.webp",
+    "datasheet": "",
+    "packaging": "",
+    "composition": [],
+    "crops_list": [],
+    "formulation": "",
+    "manufacturer": "astrachem",
+    "visible": true,
+    "new": false
+  },
+  "ar": {
+    "title": "Calnit Mg",
+    "summary": "سماد سائل بالكالسيوم والمغنيسيوم.",
+    "crops": "",
+    "body": "التركيبة والجرعات والبطاقة التقنية عند الطلب.",
+    "dosage": []
+  },
+  "en": {
+    "title": "Calnit Mg",
+    "summary": "Liquid fertilizer with calcium and magnesium.",
+    "crops": "",
+    "body": "Composition, rates and data sheet on request.",
+    "dosage": []
+  }
+}

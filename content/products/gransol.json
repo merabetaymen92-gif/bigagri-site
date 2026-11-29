@@ -1,0 +1,37 @@
+{
+  "fr": {
+    "title": "Gransol",
+    "summary": "Engrais soluble Astrachem pour la nutrition des cultures.",
+    "crops": "",
+    "body": "Composition, doses et fiche technique sur demande.",
+    "dosage": [],
+    "category": "engrais-hydrosolubles",
+    "status": "disponible",
+    "featured": false,
+    "order": 208,
+    "npk": "",
+    "image": "/uploads/products/gransol.webp",
+    "datasheet": "",
+    "packaging": "",
+    "composition": [],
+    "crops_list": [],
+    "formulation": "",
+    "manufacturer": "astrachem",
+    "visible": true,
+    "new": false
+  },
+  "ar": {
+    "title": "Gransol",
+    "summary": "سماد ذوّاب من Astrachem لتغذية المزروعات.",
+    "crops": "",
+    "body": "التركيبة والجرعات والبطاقة التقنية عند الطلب.",
+    "dosage": []
+  },
+  "en": {
+    "title": "Gransol",
+    "summary": "Astrachem soluble fertilizer for crop nutrition.",
+    "crops": "",
+    "body": "Composition, rates and data sheet on request.",
+    "dosage": []
+  }
+}

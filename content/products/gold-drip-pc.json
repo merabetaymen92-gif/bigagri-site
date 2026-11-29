@@ -1,0 +1,37 @@
+{
+  "fr": {
+    "title": "Gold Drip PC",
+    "summary": "Tube goutteur autorégulant (PC) pour l’arboriculture et les cultures pérennes.",
+    "crops": "",
+    "body": "Composition, doses et fiche technique sur demande.",
+    "dosage": [],
+    "category": "irrigation",
+    "status": "disponible",
+    "featured": false,
+    "order": 704,
+    "npk": "",
+    "image": "/uploads/products/gold-drip-pc.webp",
+    "datasheet": "",
+    "packaging": "",
+    "composition": [],
+    "crops_list": [],
+    "formulation": "",
+    "manufacturer": "",
+    "visible": true,
+    "new": false
+  },
+  "ar": {
+    "title": "Gold Drip PC",
+    "summary": "أنبوب تقطير ذاتي التنظيم (PC) للأشجار والمزروعات الدائمة.",
+    "crops": "",
+    "body": "التركيبة والجرعات والبطاقة التقنية عند الطلب.",
+    "dosage": []
+  },
+  "en": {
+    "title": "Gold Drip PC",
+    "summary": "Pressure-compensating (PC) dripper line for orchards and perennial crops.",
+    "crops": "",
+    "body": "Composition, rates and data sheet on request.",
+    "dosage": []
+  }
+}

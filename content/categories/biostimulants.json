@@ -1,16 +1,16 @@
 {
   "fr": {
-    "order": 2,
+    "order": 3,
     "icon": "leaf",
-    "title": "Biostimulants",
-    "description": "Acides aminés et extraits d’algues pour la vigueur et la résistance au stress."
+    "title": "Biostimulants & engrais spéciaux",
+    "description": "Gamme IQ et acides aminés pour l’enracinement, la floraison, la maturation et le stress."
   },
   "ar": {
-    "title": "المنشطات الحيوية",
-    "description": "أحماض أمينية ومستخلصات طحالب لتقوية النبات ومقاومة الإجهاد."
+    "title": "المنشطات الحيوية والأسمدة الخاصة",
+    "description": "تشكيلة IQ والأحماض الأمينية للتجذير والإزهار والنضج ومقاومة الإجهاد."
   },
   "en": {
-    "title": "Biostimulants",
-    "description": "Amino acids and seaweed extracts for vigour and stress tolerance."
+    "title": "Biostimulants & specialty fertilizers",
+    "description": "IQ range and amino acids for rooting, flowering, ripening and stress."
   }
 }

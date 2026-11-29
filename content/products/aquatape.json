@@ -1,0 +1,37 @@
+{
+  "fr": {
+    "title": "Aquatape",
+    "summary": "Gaine goutte-à-goutte pour le maraîchage.",
+    "crops": "",
+    "body": "Composition, doses et fiche technique sur demande.",
+    "dosage": [],
+    "category": "irrigation",
+    "status": "disponible",
+    "featured": true,
+    "order": 701,
+    "npk": "",
+    "image": "/uploads/products/aquatape.webp",
+    "datasheet": "",
+    "packaging": "",
+    "composition": [],
+    "crops_list": [],
+    "formulation": "",
+    "manufacturer": "plastic-puglia",
+    "visible": true,
+    "new": false
+  },
+  "ar": {
+    "title": "Aquatape",
+    "summary": "أنبوب ري بالتقطير للخضروات.",
+    "crops": "",
+    "body": "التركيبة والجرعات والبطاقة التقنية عند الطلب.",
+    "dosage": []
+  },
+  "en": {
+    "title": "Aquatape",
+    "summary": "Drip tape for vegetable crops.",
+    "crops": "",
+    "body": "Composition, rates and data sheet on request.",
+    "dosage": []
+  }
+}

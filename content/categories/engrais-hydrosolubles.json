@@ -1,16 +1,16 @@
 {
   "fr": {
-    "order": 1,
+    "order": 2,
     "icon": "drop",
     "title": "Engrais hydrosolubles NPK",
-    "description": "Formules NPK cristallines pour la fertigation et l’application foliaire."
+    "description": "Engrais NPK 100 % solubles, en poudre ou en gel, pour la fertigation et le foliaire."
   },
   "ar": {
     "title": "الأسمدة الذوّابة NPK",
-    "description": "تركيبات NPK بلورية للتسميد بالري والرش الورقي."
+    "description": "أسمدة NPK ذوّابة 100٪، بودرة أو جل، للتسميد بالري والرش الورقي."
   },
   "en": {
     "title": "Water-soluble NPK fertilizers",
-    "description": "Crystalline NPK formulas for fertigation and foliar feeding."
+    "description": "100% soluble NPK fertilizers, powder or gel, for fertigation and foliar feeding."
   }
 }

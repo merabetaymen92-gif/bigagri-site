@@ -1,0 +1,37 @@
+{
+  "fr": {
+    "title": "IQ Humi-Tech",
+    "summary": "Conditionneur de sol concentré à base de leonardite, 100 % soluble.",
+    "crops": "",
+    "body": "Composition, doses et fiche technique sur demande.",
+    "dosage": [],
+    "category": "amendements-tourbe",
+    "status": "disponible",
+    "featured": false,
+    "order": 601,
+    "npk": "",
+    "image": "/uploads/products/iq-humi-tech.webp",
+    "datasheet": "",
+    "packaging": "",
+    "composition": [],
+    "crops_list": [],
+    "formulation": "",
+    "manufacturer": "",
+    "visible": true,
+    "new": false
+  },
+  "ar": {
+    "title": "IQ Humi-Tech",
+    "summary": "محسّن تربة مركّز أساسه الليوناردايت، ذوّاب 100٪.",
+    "crops": "",
+    "body": "التركيبة والجرعات والبطاقة التقنية عند الطلب.",
+    "dosage": []
+  },
+  "en": {
+    "title": "IQ Humi-Tech",
+    "summary": "Concentrated leonardite-based soil conditioner, 100% soluble.",
+    "crops": "",
+    "body": "Composition, rates and data sheet on request.",
+    "dosage": []
+  }
+}

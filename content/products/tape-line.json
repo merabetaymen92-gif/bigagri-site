@@ -1,0 +1,37 @@
+{
+  "fr": {
+    "title": "Tape Line",
+    "summary": "Gaine goutte-à-goutte.",
+    "crops": "",
+    "body": "Composition, doses et fiche technique sur demande.",
+    "dosage": [],
+    "category": "irrigation",
+    "status": "disponible",
+    "featured": false,
+    "order": 703,
+    "npk": "",
+    "image": "/uploads/products/tape-line.webp",
+    "datasheet": "",
+    "packaging": "",
+    "composition": [],
+    "crops_list": [],
+    "formulation": "",
+    "manufacturer": "",
+    "visible": true,
+    "new": false
+  },
+  "ar": {
+    "title": "Tape Line",
+    "summary": "أنبوب ري بالتقطير.",
+    "crops": "",
+    "body": "التركيبة والجرعات والبطاقة التقنية عند الطلب.",
+    "dosage": []
+  },
+  "en": {
+    "title": "Tape Line",
+    "summary": "Drip tape.",
+    "crops": "",
+    "body": "Composition, rates and data sheet on request.",
+    "dosage": []
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "fr": {
+    "title": "Melon Magic F1",
+    "summary": "Semence hybride F1 de melon.",
+    "crops": "",
+    "body": "Composition, doses et fiche technique sur demande.",
+    "dosage": [],
+    "category": "semences",
+    "status": "disponible",
+    "featured": false,
+    "order": 107,
+    "npk": "",
+    "image": "/uploads/products/melon-magic-f1.webp",
+    "datasheet": "",
+    "packaging": "",
+    "composition": [],
+    "crops_list": [],
+    "formulation": "",
+    "manufacturer": "graines-voltz",
+    "visible": true,
+    "new": false
+  },
+  "ar": {
+    "title": "Melon Magic F1",
+    "summary": "بذور بطيخ هجينة F1.",
+    "crops": "",
+    "body": "التركيبة والجرعات والبطاقة التقنية عند الطلب.",
+    "dosage": []
+  },
+  "en": {
+    "title": "Melon Magic F1",
+    "summary": "F1 hybrid melon seed.",
+    "crops": "",
+    "body": "Composition, rates and data sheet on request.",
+    "dosage": []
+  }
+}

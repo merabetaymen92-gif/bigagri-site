@@ -1,0 +1,37 @@
+{
+  "fr": {
+    "title": "Tourbe professionnelle OTS",
+    "summary": "Tourbe professionnelle pour semis, pépinières et cultures en pot.",
+    "crops": "",
+    "body": "Composition, doses et fiche technique sur demande.",
+    "dosage": [],
+    "category": "amendements-tourbe",
+    "status": "disponible",
+    "featured": false,
+    "order": 602,
+    "npk": "",
+    "image": "/uploads/products/tourbe-ots.webp",
+    "datasheet": "",
+    "packaging": "",
+    "composition": [],
+    "crops_list": [],
+    "formulation": "",
+    "manufacturer": "",
+    "visible": true,
+    "new": false
+  },
+  "ar": {
+    "title": "Tourbe professionnelle OTS",
+    "summary": "خث احترافي للزرع والمشاتل والزراعة في الأصص.",
+    "crops": "",
+    "body": "التركيبة والجرعات والبطاقة التقنية عند الطلب.",
+    "dosage": []
+  },
+  "en": {
+    "title": "Tourbe professionnelle OTS",
+    "summary": "Professional peat for sowing, nurseries and pot culture.",
+    "crops": "",
+    "body": "Composition, rates and data sheet on request.",
+    "dosage": []
+  }
+}

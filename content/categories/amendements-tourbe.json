@@ -1,0 +1,16 @@
+{
+  "fr": {
+    "order": 6,
+    "icon": "soil",
+    "title": "Amendements & tourbe",
+    "description": "Leonardite, conditionneurs de sol et tourbe professionnelle pour semis et pépinières."
+  },
+  "ar": {
+    "title": "محسّنات التربة والخث",
+    "description": "ليوناردايت ومحسّنات التربة وخث احترافي للزرع والمشاتل."
+  },
+  "en": {
+    "title": "Soil conditioners & peat",
+    "description": "Leonardite, soil conditioners and professional peat for sowing and nurseries."
+  }
+}

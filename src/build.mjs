@@ -97,13 +97,17 @@ const I = {
   fb: '<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v7h4v-7h3l1-4h-4V8z"/>',
   ig: '<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/><circle cx="17" cy="7" r=".8"/>',
   in: '<path d="M5 9v10M5 5v.01M10 19v-6a3 3 0 0 1 6 0v6M10 9v10"/>',
+  seed: '<path d="M12 21v-8"/><path d="M12 13c0-4 3-7 8-7 0 4-3 7-8 7zM12 15c0-3-2.5-5.5-7-5.5 0 3 2.5 5.5 7 5.5z"/><path d="M8 21h8"/>',
+  shield: '<path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+  pipe: '<circle cx="9" cy="10" r="6"/><circle cx="9" cy="10" r="2"/><path d="M15 10h6M18 14v.01M18 18v.01M21 16v.01"/>',
 };
 const icon = (n, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n] || ''}</svg>`;
 
 // ---------- layout ----------
-function logo() {
-  return `<span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="var(--logo-bg, var(--forest))"/><path d="M11 29c0-10 6-17 18-18-1 12-8 18-18 18z" fill="var(--logo-leaf, var(--sun))"/><path d="M11 29l9-9" stroke="var(--logo-bg, var(--forest))" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="logo-word">BIG<b>AGRI</b></span>`;
+function logo(base = '') {
+  return `<img class="logo-img logo-color" src="${base}assets/logo-bigagri.webp" alt="BIGAGRI" width="506" height="190"><img class="logo-img logo-white" src="${base}assets/logo-bigagri-white.png" alt="" aria-hidden="true" width="506" height="190">`;
 }
+
 
 const BRAND = { fr: 'BIGAGRI Algérie', ar: 'BIGAGRI الجزائر', en: 'BIGAGRI Algeria' };
 // Description courte pour Google (≈155 caractères, coupée sur un mot).
@@ -153,7 +157,7 @@ ${img === '/assets/og.png' ? '<meta property="og:image:width" content="1200">\n<
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${SITE_URL}${img}">
 <meta name="theme-color" content="#5BB947">
-<link rel="icon" href="${L('assets/favicon.svg')}" type="image/svg+xml">
+<link rel="icon" href="${L('assets/favicon.png')}" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="${L('assets/apple-touch-icon.png')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${FONTS}">
 <link rel="stylesheet" href="${L('assets/site.css')}">
@@ -167,7 +171,7 @@ ${ld ? `<script type="application/ld+json">${ld}</script>` : ''}
 <a class="skip" href="#main">${t.skip}</a>
 <header class="site-header">
   <div class="wrap header-in">
-    <a class="logo" href="${L(route(lang, 'home'))}" aria-label="BIGAGRI – ${t.nav.home}">${logo()}</a>
+    <a class="logo" href="${L(route(lang, 'home'))}" aria-label="BIGAGRI – ${t.nav.home}">${logo(L(''))}</a>
     <nav class="main-nav" id="main-nav" aria-label="${t.menu}">${nav}</nav>
     <div class="header-tools">
       <div class="lang-switch" aria-label="Langue / اللغة / Language">${altLinks}</div>
@@ -182,7 +186,7 @@ ${body}
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="footer-brand">
-      <a class="logo logo-light" href="${L(route(lang, 'home'))}">${logo()}</a>
+      <a class="logo logo-light" href="${L(route(lang, 'home'))}">${logo(L(''))}</a>
       <p>${esc(s.footer_text)}</p>
       ${social ? `<div class="social" aria-label="${t.follow}">${social}</div>` : ''}
     </div>
@@ -344,7 +348,7 @@ ${(h.testimonials || []).length ? `<section class="section"><div class="wrap">
 </div></section>`;
   const sameAs = ['facebook', 'instagram', 'linkedin'].map((k) => s[k]).filter((u) => u && /^https?:/.test(u));
   const jsonld = [
-    { '@type': 'Organization', '@id': ORG_ID, name: 'BIGAGRI', legalName: s.company || 'BIGAGRI', url: SITE_URL, logo: SITE_URL + '/assets/admin-logo.svg', image: SITE_URL + '/assets/og.png', description: h.hero_text, email: s.email, telephone: s.phone,
+    { '@type': 'Organization', '@id': ORG_ID, name: 'BIGAGRI', legalName: s.company || 'BIGAGRI', url: SITE_URL, logo: SITE_URL + '/assets/logo-bigagri.png', image: SITE_URL + '/assets/og.png', description: h.hero_text, email: s.email, telephone: s.phone,
       address: { '@type': 'PostalAddress', streetAddress: s.address, addressCountry: 'DZ' }, areaServed: { '@type': 'Country', name: 'Algeria' },
       contactPoint: [{ '@type': 'ContactPoint', telephone: s.phone, email: s.email, contactType: 'customer service', areaServed: 'DZ', availableLanguage: ['fr', 'ar', 'en'] }], ...(sameAs.length ? { sameAs } : {}) },
     { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: SITE_URL, name: 'BIGAGRI', inLanguage: ['fr', 'ar', 'en'], publisher: { '@id': ORG_ID } },
@@ -523,7 +527,7 @@ function articlePage(lang, n) {
   <div class="prose">${md(n.body)}</div>
   <a class="link-arrow" href="${up}${route(lang, 'news')}">${t.backToNews}${icon('arrow', 'ic flip')}</a>
 </div></article>`;
-  const jsonld = { '@type': 'NewsArticle', headline: n.title, description: n.summary, datePublished: n.date, dateModified: n.date, inLanguage: lang, url: abs(pagePath), mainEntityOfPage: abs(pagePath), image: n.image ? [SITE_URL + n.image] : [SITE_URL + '/assets/og.png'], author: { '@id': ORG_ID }, publisher: { '@type': 'Organization', '@id': ORG_ID, name: 'BIGAGRI', logo: { '@type': 'ImageObject', url: SITE_URL + '/assets/og.png' } } };
+  const jsonld = { '@type': 'NewsArticle', headline: n.title, description: n.summary, datePublished: n.date, dateModified: n.date, inLanguage: lang, url: abs(pagePath), mainEntityOfPage: abs(pagePath), image: n.image ? [SITE_URL + n.image] : [SITE_URL + '/assets/og.png'], author: { '@id': ORG_ID }, publisher: { '@type': 'Organization', '@id': ORG_ID, name: 'BIGAGRI', logo: { '@type': 'ImageObject', url: SITE_URL + '/assets/logo-bigagri.png' } } };
   return { pagePath, html: layout({ lang, pagePath, key: 'news', title: n.title, seoTitle: n.seo_title, description: n.seo_description || n.summary, body, alt: altFor('article', n.slug), ogImage: n.image, ogType: 'article', jsonld, crumbs: [[t.nav.news, route(lang, 'news')], [n.title, pagePath]] }) };
 }
 
@@ -587,7 +591,7 @@ function rootPage() {
   // Language chooser. In production functions/index.js redirects "/" by browser language.
   const cards = LANGS.map((l) => `<a class="lang-card" href="${l}/index.html" lang="${l}" dir="${DIR[l]}"><b>${LANG_NAME[l]}</b><span>${esc(T[l].homeTitle.split('–')[1] || '')}</span></a>`).join('');
   const inner = `<main class="root"><div class="root-in"><span class="logo logo-light">${logo()}</span><p class="root-t">Choisissez votre langue · اختر لغتك · Choose your language</p><div class="lang-cards">${cards}</div>${PREVIEW ? '<p class="root-note">Aperçu de démonstration · <a href="admin/demo.html">Tableau de bord (démo)</a></p>' : ''}</div></main>`;
-  const head = `<title>BIGAGRI</title><meta name="description" content="${esc(T.fr.homeTitle)}"><link rel="stylesheet" href="${FONTS}"><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/theme.css"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">`;
+  const head = `<title>BIGAGRI</title><meta name="description" content="${esc(T.fr.homeTitle)}"><link rel="stylesheet" href="${FONTS}"><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/theme.css"><link rel="icon" href="assets/favicon.png" type="image/png">`;
   const full = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${head}<link rel="canonical" href="${SITE_URL}/fr/index.html"></head><body class="root-body">${inner}</body></html>`;
   // Fragment version for the preview host, which wraps the page in its own skeleton.
   const fragment = `<meta name="claude:viewport-fit-sides" content="cover">${head}<style>body{background:#12372A}</style>${inner}`;
