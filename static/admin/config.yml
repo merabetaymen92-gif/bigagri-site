@@ -333,3 +333,4 @@ collections:
           - { label: LinkedIn (lien), name: linkedin, widget: string, required: false, i18n: duplicate }
           - { label: Texte du pied de page, name: footer_text, widget: text, i18n: true }
           - { label: "Photo de fond du pied de page (assombrie automatiquement)", name: footer_image, widget: image, required: false, i18n: false }
+          - { label: "Photo d’en-tête de la page Contact", name: contact_image, widget: image, required: false, i18n: false }

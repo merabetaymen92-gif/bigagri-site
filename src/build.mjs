@@ -551,7 +551,7 @@ function contactPage(lang) {
   const t = T[lang], f = t.form, s = loc(settingsRaw, lang); const pagePath = route(lang, 'contact');
   const wa = `https://wa.me/${s.whatsapp}?text=${encodeURIComponent(t.waHello)}`;
   const mapQ = encodeURIComponent(s.map_query || s.address);
-  const body = `${pageHead(t.contactTitle, t.contactIntro)}
+  const body = `${pageHead(t.contactTitle, t.contactIntro, '', loc(settingsRaw, lang).contact_image)}
 <section class="section"><div class="wrap contact-grid">
   <form class="form" name="contact" method="POST" action="/api/contact" novalidate>
     <input type="hidden" name="langue" value="${lang}">
