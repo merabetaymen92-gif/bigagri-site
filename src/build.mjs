@@ -74,7 +74,7 @@ const manufacturersRaw = readFolder('manufacturers');
 
 // ---------- routes ----------
 const ROUTES = { home: 'index.html', about: 'about.html', products: 'products.html', crops: 'crops.html', catalogs: 'catalogs.html', news: 'news.html', contact: 'contact.html', legal: 'legal.html' };
-const route = (lang, key, slug) => key === 'crop' ? `${lang}/crops/${slug}.html` : key === 'product' ? `${lang}/products/${slug}.html` : key === 'article' ? `${lang}/news/${slug}.html` : `${lang}/${ROUTES[key]}`;
+const route = (lang, key, slug) => key === 'category' ? `${lang}/categories/${slug}.html` : key === 'crop' ? `${lang}/crops/${slug}.html` : key === 'product' ? `${lang}/products/${slug}.html` : key === 'article' ? `${lang}/news/${slug}.html` : `${lang}/${ROUTES[key]}`;
 
 // ---------- icons ----------
 const I = {
@@ -105,7 +105,12 @@ function logo() {
   return `<span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="var(--logo-bg, var(--forest))"/><path d="M11 29c0-10 6-17 18-18-1 12-8 18-18 18z" fill="var(--logo-leaf, var(--sun))"/><path d="M11 29l9-9" stroke="var(--logo-bg, var(--forest))" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="logo-word">BIG<b>AGRI</b></span>`;
 }
 
-function layout({ lang, pagePath, key, title, description, body, alt, ogImage, jsonld }) {
+const BRAND = { fr: 'BIGAGRI Algérie', ar: 'BIGAGRI الجزائر', en: 'BIGAGRI Algeria' };
+// Description courte pour Google (≈155 caractères, coupée sur un mot).
+const clip = (x, n = 155) => { x = String(x || '').replace(/\s+/g, ' ').trim(); if (x.length <= n) return x; const c = x.slice(0, n); return c.slice(0, c.lastIndexOf(' ') > 80 ? c.lastIndexOf(' ') : n).replace(/[\s,;:.–-]+$/, '') + '…'; };
+const abs = (p) => `${SITE_URL}/${p}`;
+const ORG_ID = `${SITE_URL}/#organization`;
+function layout({ lang, pagePath, key, title, description, body, alt, ogImage, jsonld, crumbs, seoTitle, ogType = 'website', robots }) {
   const t = T[lang];
   const s = loc(settingsRaw, lang);
   const depth = pagePath.split('/').length - 1;
@@ -117,7 +122,14 @@ function layout({ lang, pagePath, key, title, description, body, alt, ogImage, j
   const hreflang = LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE_URL}/${alt[l]}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${SITE_URL}/${alt[DEFAULT_LANG]}">`;
   const wa = `https://wa.me/${s.whatsapp}?text=${encodeURIComponent(t.waHello)}`;
   const social = [['facebook', 'fb'], ['instagram', 'ig'], ['linkedin', 'in']].filter(([k]) => s[k]).map(([k, ic]) => `<a href="${esc(s[k])}" target="_blank" rel="noopener" aria-label="${k}">${icon(ic)}</a>`).join('');
-  const fullTitle = key === 'home' ? t.homeTitle : `${title} | BIGAGRI`;
+  const fullTitle = key === 'home' ? t.homeTitle : (seoTitle || `${title} | ${BRAND[lang]}`);
+  description = clip(description);
+  const img = ogImage && !/\.svg$/i.test(ogImage) ? ogImage : '/assets/og.png';
+  // Fil d'Ariane (données structurées) : Accueil > … > page courante
+  const trail = key === 'home' || key === '404' ? [] : [[t.nav.home, route(lang, 'home')], ...(crumbs || [[title, pagePath]])];
+  const graph = [...(Array.isArray(jsonld) ? jsonld : jsonld ? [jsonld] : [])].map(({ '@context': _, ...x }) => x);
+  if (trail.length) graph.push({ '@type': 'BreadcrumbList', itemListElement: trail.map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(p) })) });
+  const ld = graph.length ? JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c') : '';
   return `<!doctype html>
 <html lang="${lang}" dir="${DIR[lang]}">
 <head>
@@ -125,15 +137,21 @@ function layout({ lang, pagePath, key, title, description, body, alt, ogImage, j
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${SITE_URL}/${pagePath}">
+${robots ? `<meta name="robots" content="${robots}">\n` : ''}<link rel="canonical" href="${SITE_URL}/${pagePath}">
 ${hreflang}
-<meta property="og:type" content="website">
+<meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="BIGAGRI">
 <meta property="og:locale" content="${LOCALE[lang]}">
+${LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternate" content="${LOCALE[l]}">`).join('\n')}
 <meta property="og:title" content="${esc(fullTitle)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${SITE_URL}/${pagePath}">
-<meta property="og:image" content="${SITE_URL}${ogImage || '/assets/og.png'}">
+<meta property="og:image" content="${SITE_URL}${img}">
+${img === '/assets/og.png' ? '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n' : ''}<meta property="og:image:alt" content="${esc(title)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(fullTitle)}">
+<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="${SITE_URL}${img}">
 <meta name="theme-color" content="#5BB947">
 <link rel="icon" href="${L('assets/favicon.svg')}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -142,7 +160,7 @@ ${hreflang}
 <link rel="stylesheet" href="${L('assets/motion.css')}">
 <link rel="stylesheet" href="${L('assets/theme.css')}">
 <script>document.documentElement.classList.add('js')</script>
-${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ''}
+${ld ? `<script type="application/ld+json">${ld}</script>` : ''}
 </head>
 <body data-page="${key}">
 <div class="progress" aria-hidden="true"></div>
@@ -170,7 +188,7 @@ ${body}
     </div>
     <div>
       <h2 class="foot-h">${t.nav.products}</h2>
-      <ul class="foot-list">${categoriesSorted(lang).map((c) => `<li><a href="${L(route(lang, 'products'))}#${c.slug}">${esc(c.title)}</a></li>`).join('')}</ul>
+      <ul class="foot-list">${categoriesSorted(lang).map((c) => `<li><a href="${L(route(lang, 'category', c.slug))}">${esc(c.title)}</a></li>`).join('')}</ul>
     </div>
     <div>
       <h2 class="foot-h">BIGAGRI</h2>
@@ -211,7 +229,7 @@ const statusPill = (st, lang) => !SHOW_STATUS ? '' : `<span class="pill pill-${e
 function productCard(p, lang, up, catMap, i = 0) {
   const cat = catMap[p.category];
   return `<article class="p-card" data-reveal style="--d:${(i % 4) * 0.08}s" data-cat="${esc(p.category)}" data-status="${esc(p.status)}" data-crops="${esc((p.crops_list || []).join(' '))}" data-search="${esc((p.title + ' ' + (p.summary || '') + ' ' + (p.crops || '') + ' ' + (cat ? cat.title : '')).toLowerCase())}">
-  ${p.new ? `<span class="badge-new">${T[lang].newBadge}</span>` : ''}<a class="p-media" href="${up}${route(lang, 'product', p.slug)}" tabindex="-1" aria-hidden="true"><img src="${asset(up, p.image)}" alt="" loading="lazy" width="400" height="400"></a>
+  ${p.new ? `<span class="badge-new">${T[lang].newBadge}</span>` : ''}<a class="p-media" href="${up}${route(lang, 'product', p.slug)}" tabindex="-1" aria-hidden="true"><img src="${asset(up, p.image)}" alt="${esc(p.title)}" loading="lazy" width="400" height="400"></a>
   <div class="p-body">
     <p class="eyebrow">${esc(cat ? cat.title : '')}</p>
     <h3 class="p-title"><a href="${up}${route(lang, 'product', p.slug)}">${esc(p.title)}</a></h3>
@@ -285,7 +303,7 @@ ${(h.services || []).length ? `<section class="section services"><div class="wra
 <section class="section section-tint"><div class="wrap">
   <div class="sec-head" data-reveal><div><p class="eyebrow">${t.ourRange}</p><h2>${t.nav.products}</h2></div><a class="link-arrow" href="${up}${route(lang, 'products')}">${t.allProducts}${icon('arrow', 'ic flip')}</a></div>
   <div class="cat-grid">
-  ${cats.map((c, i) => `<a class="cat-card" data-reveal style="--d:${i * 0.07}s" href="${up}${route(lang, 'products')}#${c.slug}"><span class="cat-ic">${icon(c.icon || 'leaf')}</span><span class="cat-t">${esc(c.title)}</span><span class="cat-d">${esc(c.description)}</span><span class="cat-n">${counts[c.slug] || 0} ${t.results}${icon('arrow', 'ic flip')}</span></a>`).join('')}
+  ${cats.map((c, i) => `<a class="cat-card" data-reveal style="--d:${i * 0.07}s" href="${up}${route(lang, 'category', c.slug)}"><span class="cat-ic">${icon(c.icon || 'leaf')}</span><span class="cat-t">${esc(c.title)}</span><span class="cat-d">${esc(c.description)}</span><span class="cat-n">${counts[c.slug] || 0} ${t.results}${icon('arrow', 'ic flip')}</span></a>`).join('')}
   </div>
 </div></section>
 
@@ -324,12 +342,18 @@ ${(h.testimonials || []).length ? `<section class="section"><div class="wrap">
     <a class="btn btn-ghost-light" href="${up}${route(lang, 'contact')}">${icon('mail')}${t.contactUs}</a>
   </div>
 </div></section>`;
-  const jsonld = { '@context': 'https://schema.org', '@type': 'Organization', name: 'BIGAGRI', url: SITE_URL, email: s.email, telephone: s.phone, address: { '@type': 'PostalAddress', streetAddress: s.address, addressCountry: 'DZ' }, logo: SITE_URL + '/assets/favicon.svg' };
+  const sameAs = ['facebook', 'instagram', 'linkedin'].map((k) => s[k]).filter((u) => u && /^https?:/.test(u));
+  const jsonld = [
+    { '@type': 'Organization', '@id': ORG_ID, name: 'BIGAGRI', legalName: s.company || 'BIGAGRI', url: SITE_URL, logo: SITE_URL + '/assets/admin-logo.svg', image: SITE_URL + '/assets/og.png', description: h.hero_text, email: s.email, telephone: s.phone,
+      address: { '@type': 'PostalAddress', streetAddress: s.address, addressCountry: 'DZ' }, areaServed: { '@type': 'Country', name: 'Algeria' },
+      contactPoint: [{ '@type': 'ContactPoint', telephone: s.phone, email: s.email, contactType: 'customer service', areaServed: 'DZ', availableLanguage: ['fr', 'ar', 'en'] }], ...(sameAs.length ? { sameAs } : {}) },
+    { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: SITE_URL, name: 'BIGAGRI', inLanguage: ['fr', 'ar', 'en'], publisher: { '@id': ORG_ID } },
+  ];
   return { pagePath, html: layout({ lang, pagePath, key: 'home', title: t.nav.home, description: h.hero_text, body, alt: altFor('home'), jsonld }) };
 }
 
 function newsCard(n, lang, up, i = 0) {
-  return `<article class="n-card" data-reveal style="--d:${(i % 3) * 0.1}s" data-cat="${esc(n.category || '')}"><a href="${up}${route(lang, 'article', n.slug)}" class="n-media" tabindex="-1" aria-hidden="true"><img src="${asset(up, n.image)}" alt="" loading="lazy" width="800" height="450"></a>
+  return `<article class="n-card" data-reveal style="--d:${(i % 3) * 0.1}s" data-cat="${esc(n.category || '')}"><a href="${up}${route(lang, 'article', n.slug)}" class="n-media" tabindex="-1" aria-hidden="true"><img src="${asset(up, n.image)}" alt="${esc(n.title)}" loading="lazy" width="800" height="450"></a>
   <div class="n-body"><p class="n-meta">${n.category ? `<span class="n-cat">${esc(T[lang].newsCats[n.category] || n.category)}</span>` : ''}<time datetime="${esc(n.date)}">${fmtDate(n.date, lang)}</time></p><h3><a href="${up}${route(lang, 'article', n.slug)}">${esc(n.title)}</a></h3><p>${esc(n.summary)}</p></div></article>`;
 }
 
@@ -367,7 +391,25 @@ function productsPage(lang) {
   <div class="p-grid" id="p-grid">${prods.map((p, i) => productCard(p, lang, up, catMap, i)).join('')}</div>
   <p class="empty" id="empty" hidden>${t.noResults}</p>
 </div></section>`;
-  return { pagePath, html: layout({ lang, pagePath, key: 'products', title: t.nav.products, description: cats.map((c) => c.title).join(', '), body, alt: altFor('products') }) };
+  const jsonld = { '@type': 'CollectionPage', name: t.nav.products, url: abs(pagePath), inLanguage: lang, mainEntity: { '@type': 'ItemList', numberOfItems: prods.length, itemListElement: prods.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(route(lang, 'product', x.slug)), name: x.title })) } };
+  return { pagePath, html: layout({ lang, pagePath, key: 'products', title: t.nav.products, description: `${loc(pagesRaw.home, lang).hero_text} ${cats.map((c) => c.title).join(', ')}.`, body, alt: altFor('products'), jsonld }) };
+}
+
+// Page d'atterrissage par catégorie (SEO : « engrais hydrosolubles NPK Algérie », etc.)
+function categoryPage(lang, c) {
+  const t = T[lang]; const pagePath = route(lang, 'category', c.slug); const up = '../../';
+  const cats = categoriesSorted(lang); const catMap = Object.fromEntries(cats.map((x) => [x.slug, x]));
+  const prods = productsSorted(lang).filter((p) => p.category === c.slug);
+  const crumbs = `<nav class="crumbs" aria-label="breadcrumb"><a href="${up}${route(lang, 'home')}">${t.nav.home}</a><span>/</span><a href="${up}${route(lang, 'products')}">${t.nav.products}</a></nav>`;
+  const others = cats.filter((x) => x.slug !== c.slug);
+  const body = `${pageHead(c.title, c.description, crumbs)}
+<section class="section section-tight"><div class="wrap">
+  <div class="p-grid">${prods.map((p, i) => productCard(p, lang, up, catMap, i)).join('')}</div>
+  ${c.body ? `<div class="prose cat-body">${md(c.body)}</div>` : ''}
+</div></section>
+${others.length ? `<section class="section section-tint"><div class="wrap"><div class="sec-head"><h2>${{ fr: 'Autres catégories', ar: 'فئات أخرى', en: 'Other categories' }[lang]}</h2><a class="link-arrow" href="${up}${route(lang, 'products')}">${t.allCategories}${icon('arrow', 'ic flip')}</a></div><div class="crop-chips cat-links">${others.map((x) => `<a href="${up}${route(lang, 'category', x.slug)}">${esc(x.title)}</a>`).join('')}</div></div></section>` : ''}`;
+  const jsonld = { '@type': 'CollectionPage', name: c.title, description: c.description, url: abs(pagePath), inLanguage: lang, isPartOf: { '@id': `${SITE_URL}/#website` }, mainEntity: { '@type': 'ItemList', numberOfItems: prods.length, itemListElement: prods.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(route(lang, 'product', x.slug)), name: x.title })) } };
+  return { pagePath, html: layout({ lang, pagePath, key: 'products', title: c.title, seoTitle: c.seo_title, description: c.seo_description || `${c.description} ${prods.map((x) => x.title).join(', ')}.`, body, alt: altFor('category', c.slug), jsonld, crumbs: [[t.nav.products, route(lang, 'products')], [c.title, pagePath]] }) };
 }
 
 function productPage(lang, p) {
@@ -377,7 +419,7 @@ function productPage(lang, p) {
   const wa = `https://wa.me/${s.whatsapp}?text=${encodeURIComponent(t.waProduct + p.title)}`;
   const contact = `${up}${route(lang, 'contact')}?produit=${encodeURIComponent(p.title)}`;
   const gallery = [p.image, ...(p.gallery || [])].filter(Boolean);
-  const crumbs = `<nav class="crumbs" aria-label="breadcrumb"><a href="${up}${route(lang, 'home')}">${t.nav.home}</a><span>/</span><a href="${up}${route(lang, 'products')}">${t.nav.products}</a>${cat ? `<span>/</span><a href="${up}${route(lang, 'products')}#${cat.slug}">${esc(cat.title)}</a>` : ''}</nav>`;
+  const crumbs = `<nav class="crumbs" aria-label="breadcrumb"><a href="${up}${route(lang, 'home')}">${t.nav.home}</a><span>/</span><a href="${up}${route(lang, 'products')}">${t.nav.products}</a>${cat ? `<span>/</span><a href="${up}${route(lang, 'category', cat.slug)}">${esc(cat.title)}</a>` : ''}</nav>`;
   const body = `<section class="section product"><div class="wrap">
   ${crumbs}
   <div class="product-grid">
@@ -411,13 +453,19 @@ function productPage(lang, p) {
   ${p.body ? `<div class="prose product-body">${md(p.body)}</div>` : ''}
 </div></section>
 ${related.length ? `<section class="section section-tint"><div class="wrap"><div class="sec-head"><h2>${t.related}</h2><a class="link-arrow" href="${up}${route(lang, 'products')}">${t.backToProducts}${icon('arrow', 'ic flip')}</a></div><div class="p-grid">${related.map((x, i) => productCard(x, lang, up, catMap, i)).join('')}</div></div></section>` : ''}`;
-  const jsonld = { '@context': 'https://schema.org', '@type': 'Product', name: p.title, description: p.summary, image: SITE_URL + (p.image || ''), brand: { '@type': 'Brand', name: 'BIGAGRI' }, category: cat ? cat.title : undefined };
-  return { pagePath, html: layout({ lang, pagePath, key: 'products', title: p.title, description: p.summary, body, alt: altFor('product', p.slug), ogImage: p.image, jsonld }) };
+  const mf = manufacturer(lang, p.manufacturer);
+  const props = [p.npk && ['N-P-K', p.npk], p.formulation && [t.formulation, t.form_codes[p.formulation] || p.formulation], p.packaging && [t.packaging, p.packaging], p.crops && [t.crops, p.crops]].filter(Boolean);
+  const jsonld = { '@type': 'Product', '@id': abs(pagePath) + '#product', name: p.title, description: p.summary, url: abs(pagePath), sku: p.slug, image: gallery.map((g) => SITE_URL + g), brand: { '@type': 'Brand', name: 'BIGAGRI' },
+    category: cat ? cat.title : undefined, manufacturer: mf ? { '@type': 'Organization', name: mf.title } : { '@id': ORG_ID },
+    additionalProperty: props.map(([name, value]) => ({ '@type': 'PropertyValue', name, value })), inLanguage: lang };
+  const desc = p.seo_description || [p.summary, cat && cat.title, p.crops && `${t.crops} : ${p.crops}`].filter(Boolean).join(' · ');
+  return { pagePath, html: layout({ lang, pagePath, key: 'products', title: p.title, seoTitle: p.seo_title || (cat ? `${p.title} – ${cat.title} | ${BRAND[lang]}` : undefined), description: desc, body, alt: altFor('product', p.slug), ogImage: p.image, ogType: 'product', jsonld,
+    crumbs: [[t.nav.products, route(lang, 'products')], ...(cat ? [[cat.title, route(lang, 'category', cat.slug)]] : []), [p.title, pagePath]] }) };
 }
 
 function cropCard(c, lang, up, i = 0) {
   const n = productsSorted(lang).filter((p) => (p.crops_list || []).includes(c.slug)).length;
-  return `<a class="crop-card" data-reveal style="--d:${(i % 3) * 0.08}s" href="${up}${route(lang, 'crop', c.slug)}"><img src="${asset(up, c.image)}" alt="" loading="lazy" width="600" height="380"><span class="crop-body"><span class="eyebrow">${esc(c.group || '')}</span><span class="crop-t">${esc(c.title)}</span><span class="cat-n">${n} ${T[lang].results}</span></span></a>`;
+  return `<a class="crop-card" data-reveal style="--d:${(i % 3) * 0.08}s" href="${up}${route(lang, 'crop', c.slug)}"><img src="${asset(up, c.image)}" alt="${esc(c.title)}" loading="lazy" width="600" height="380"><span class="crop-body"><span class="eyebrow">${esc(c.group || '')}</span><span class="crop-t">${esc(c.title)}</span><span class="cat-n">${n} ${T[lang].results}</span></span></a>`;
 }
 
 function cropsPage(lang) {
@@ -431,9 +479,11 @@ function cropPage(lang, c) {
   const catMap = Object.fromEntries(categoriesSorted(lang).map((x) => [x.slug, x]));
   const prods = productsSorted(lang).filter((p) => (p.crops_list || []).includes(c.slug));
   const crumbs = `<nav class="crumbs" aria-label="breadcrumb"><a href="${up}${route(lang, 'home')}">${t.nav.home}</a><span>/</span><a href="${up}${route(lang, 'crops')}">${t.nav.crops}</a></nav>`;
-  const body = `<section class="page-head"><div class="wrap crop-head"><div>${crumbs}<p class="eyebrow">${esc(c.group || '')}</p><h1>${esc(c.title)}</h1><p class="lead">${esc(c.description)}</p></div>${c.image ? `<img src="${asset(up, c.image)}" alt="" width="600" height="380">` : ''}</div></section>
+  const body = `<section class="page-head"><div class="wrap crop-head"><div>${crumbs}<p class="eyebrow">${esc(c.group || '')}</p><h1>${esc(c.title)}</h1><p class="lead">${esc(c.description)}</p></div>${c.image ? `<img src="${asset(up, c.image)}" alt="${esc(c.title)}" width="600" height="380">` : ''}</div></section>
+${c.body ? `<section class="section section-tight"><div class="wrap wrap-narrow prose">${md(c.body)}</div></section>` : ''}
 <section class="section"><div class="wrap"><div class="sec-head"><h2>${t.cropProducts}</h2><a class="link-arrow" href="${up}${route(lang, 'contact')}">${t.askQuote}${icon('arrow', 'ic flip')}</a></div><div class="p-grid">${prods.map((p, i) => productCard(p, lang, up, catMap, i)).join('')}</div></div></section>`;
-  return { pagePath, html: layout({ lang, pagePath, key: 'crops', title: `${c.title} – ${t.cropsTitle}`, description: c.description, body, alt: altFor('crop', c.slug), ogImage: c.image }) };
+  const jsonld = { '@type': 'CollectionPage', name: c.title, description: c.description, url: abs(pagePath), inLanguage: lang, mainEntity: { '@type': 'ItemList', numberOfItems: prods.length, itemListElement: prods.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(route(lang, 'product', x.slug)), name: x.title })) } };
+  return { pagePath, html: layout({ lang, pagePath, key: 'crops', title: `${c.title} – ${t.cropsTitle}`, seoTitle: c.seo_title, description: c.seo_description || `${c.description} ${prods.map((x) => x.title).join(', ')}.`, body, alt: altFor('crop', c.slug), ogImage: c.image, jsonld, crumbs: [[t.nav.crops, route(lang, 'crops')], [c.title, pagePath]] }) };
 }
 
 function catalogsPage(lang) {
@@ -469,11 +519,12 @@ function articlePage(lang, n) {
   <time datetime="${esc(n.date)}">${fmtDate(n.date, lang)}</time>
   <h1>${esc(n.title)}</h1>
   <p class="lead">${esc(n.summary)}</p>
-  ${n.image ? `<img class="article-img" src="${asset(up, n.image)}" alt="" width="800" height="450">` : ''}
+  ${n.image ? `<img class="article-img" src="${asset(up, n.image)}" alt="${esc(n.title)}" width="800" height="450">` : ''}
   <div class="prose">${md(n.body)}</div>
   <a class="link-arrow" href="${up}${route(lang, 'news')}">${t.backToNews}${icon('arrow', 'ic flip')}</a>
 </div></article>`;
-  return { pagePath, html: layout({ lang, pagePath, key: 'news', title: n.title, description: n.summary, body, alt: altFor('article', n.slug), ogImage: n.image }) };
+  const jsonld = { '@type': 'NewsArticle', headline: n.title, description: n.summary, datePublished: n.date, dateModified: n.date, inLanguage: lang, url: abs(pagePath), mainEntityOfPage: abs(pagePath), image: n.image ? [SITE_URL + n.image] : [SITE_URL + '/assets/og.png'], author: { '@id': ORG_ID }, publisher: { '@type': 'Organization', '@id': ORG_ID, name: 'BIGAGRI', logo: { '@type': 'ImageObject', url: SITE_URL + '/assets/og.png' } } };
+  return { pagePath, html: layout({ lang, pagePath, key: 'news', title: n.title, seoTitle: n.seo_title, description: n.seo_description || n.summary, body, alt: altFor('article', n.slug), ogImage: n.image, ogType: 'article', jsonld, crumbs: [[t.nav.news, route(lang, 'news')], [n.title, pagePath]] }) };
 }
 
 function contactPage(lang) {
@@ -547,7 +598,7 @@ function notFound() {
   const t = T.fr;
   const body = `<section class="section"><div class="wrap wrap-narrow"><h1>${t.notFound}</h1><p class="lead">${t.notFoundText}</p><p class="btn-row">${LANGS.map((l) => `<a class="btn btn-forest" href="/${l}/index.html">${T[l].backHome}</a>`).join('')}</p></div></section>`;
   // absolute paths: the 404 page is served at any depth
-  return layout({ lang: 'fr', pagePath: 'x.html', key: '404', title: t.notFound, description: t.notFoundText, body, alt: altFor('home') }).replace(/(href|src)="(?!https?:|\/|#|mailto:|tel:)/g, '$1="/');
+  return layout({ lang: 'fr', pagePath: 'x.html', key: '404', title: t.notFound, description: t.notFoundText, body, alt: altFor('home'), robots: 'noindex' }).replace(/(href|src)="(?!https?:|\/|#|mailto:|tel:)/g, '$1="/');
 }
 
 // ---------- build ----------
@@ -557,6 +608,7 @@ copyDir(path.join(ROOT, 'static'), OUT);
 const pages = [];
 for (const lang of LANGS) {
   pages.push(homePage(lang), aboutPage(lang), productsPage(lang), catalogsPage(lang), newsPage(lang), contactPage(lang), legalPage(lang));
+  for (const c of categoriesSorted(lang)) pages.push(categoryPage(lang, c));
   for (const p of productsSorted(lang)) pages.push(productPage(lang, p));
   for (const n of newsSorted(lang)) pages.push(articlePage(lang, n));
   pages.push(cropsPage(lang));

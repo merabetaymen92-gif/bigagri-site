@@ -44,10 +44,11 @@ collections:
       - { label: Catégorie, field: category }
     fields:
       - { label: Nom du produit, name: title, widget: string, i18n: true }
+      - { label: "Titre Google (SEO, optionnel)", name: seo_title, widget: string, required: false, i18n: true, hint: "Vide = titre automatique. Idéal : 50 à 60 caractères avec le mot-clé principal." }
+      - { label: "Description Google (SEO, optionnel)", name: seo_description, widget: text, required: false, i18n: true, hint: "Vide = description automatique. Idéal : 140 à 160 caractères, donner envie de cliquer." }
       - { label: Catégorie, name: category, widget: relation, collection: categories, value_field: "{{slug}}", search_fields: [title], display_fields: [title], i18n: duplicate }
       - label: Disponibilité
         name: status
-        editor: { preview: false }
         widget: select
         default: disponible
         i18n: duplicate
@@ -61,7 +62,6 @@ collections:
       - { label: Fabricant, name: manufacturer, widget: relation, collection: manufacturers, value_field: "{{slug}}", search_fields: [title], display_fields: [title], required: false, i18n: duplicate }
       - label: Formulation
         name: formulation
-        editor: { preview: false }
         widget: select
         required: false
         i18n: duplicate
@@ -83,7 +83,6 @@ collections:
       - { label: Cultures, name: crops, widget: string, required: false, i18n: true }
       - label: Composition garantie
         name: composition
-        editor: { preview: false }
         widget: list
         required: false
         i18n: false
@@ -93,7 +92,6 @@ collections:
           - { label: Teneur, name: value, widget: string }
       - label: Doses recommandées
         name: dosage
-        editor: { preview: false }
         widget: list
         required: false
         i18n: true
@@ -118,10 +116,12 @@ collections:
     sortable_fields: [order, title]
     fields:
       - { label: Nom, name: title, widget: string, i18n: true }
+      - { label: "Titre Google (SEO, optionnel)", name: seo_title, widget: string, required: false, i18n: true, hint: "Vide = titre automatique. Idéal : 50 à 60 caractères avec le mot-clé principal." }
+      - { label: "Description Google (SEO, optionnel)", name: seo_description, widget: text, required: false, i18n: true, hint: "Vide = description automatique. Idéal : 140 à 160 caractères, donner envie de cliquer." }
+      - { label: "Texte de présentation de la catégorie (optionnel, bon pour Google)", name: body, widget: markdown, required: false, i18n: true, buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list], editor_components: [] }
       - { label: Description courte, name: description, widget: text, i18n: true }
       - label: Icône
         name: icon
-        editor: { preview: false }
         widget: select
         i18n: duplicate
         default: leaf
@@ -146,6 +146,9 @@ collections:
     sortable_fields: [order, title]
     fields:
       - { label: Nom de la culture, name: title, widget: string, i18n: true }
+      - { label: "Titre Google (SEO, optionnel)", name: seo_title, widget: string, required: false, i18n: true, hint: "Vide = titre automatique. Idéal : 50 à 60 caractères avec le mot-clé principal." }
+      - { label: "Description Google (SEO, optionnel)", name: seo_description, widget: text, required: false, i18n: true, hint: "Vide = description automatique. Idéal : 140 à 160 caractères, donner envie de cliquer." }
+      - { label: "Programme / conseils pour cette culture (optionnel, bon pour Google)", name: body, widget: markdown, required: false, i18n: true, buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list], editor_components: [] }
       - { label: Groupe (ex. Maraîchage), name: group, widget: string, required: false, i18n: true }
       - { label: Description, name: description, widget: text, i18n: true }
       - { label: Image, name: image, widget: image, required: false, i18n: duplicate, media_folder: /static/uploads/crops, public_folder: /uploads/crops }
@@ -197,10 +200,11 @@ collections:
     sortable_fields: [date, title]
     fields:
       - { label: Titre, name: title, widget: string, i18n: true }
+      - { label: "Titre Google (SEO, optionnel)", name: seo_title, widget: string, required: false, i18n: true, hint: "Vide = titre automatique. Idéal : 50 à 60 caractères avec le mot-clé principal." }
+      - { label: "Description Google (SEO, optionnel)", name: seo_description, widget: text, required: false, i18n: true, hint: "Vide = description automatique. Idéal : 140 à 160 caractères, donner envie de cliquer." }
       - { label: Date, name: date, widget: datetime, date_format: DD/MM/YYYY, time_format: false, format: YYYY-MM-DD, i18n: duplicate }
       - label: Catégorie
         name: category
-        editor: { preview: false }
         widget: select
         required: false
         i18n: duplicate
