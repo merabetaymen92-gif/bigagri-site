@@ -22,7 +22,7 @@
     var cards = $$('.p-card', grid), chips = $$('[data-filter-cat]'), q = $('#q'), st = $('#st'), cr = $('#cr'), count = $('#count'), empty = $('#empty');
     var cat = '';
     var apply = function () {
-      var term = (q.value || '').trim().toLowerCase(), status = st.value, crop = cr ? cr.value : '', n = 0;
+      var term = (q.value || '').trim().toLowerCase(), status = st ? st.value : '', crop = cr ? cr.value : '', n = 0;
       cards.forEach(function (c) {
         var show = (!cat || c.dataset.cat === cat) && (!status || c.dataset.status === status) && (!crop || (' ' + c.dataset.crops + ' ').indexOf(' ' + crop + ' ') !== -1) && (!term || c.dataset.search.indexOf(term) !== -1);
         c.hidden = !show; if (show) n++;
@@ -31,7 +31,7 @@
       chips.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.filterCat === cat ? 'true' : 'false'); });
     };
     chips.forEach(function (b) { b.addEventListener('click', function () { cat = b.dataset.filterCat; try { history.replaceState(null, '', cat ? '#' + cat : location.pathname + location.search); } catch (e) {} apply(); }); });
-    q.addEventListener('input', apply); st.addEventListener('change', apply); if (cr) cr.addEventListener('change', apply);
+    q.addEventListener('input', apply); if (st) st.addEventListener('change', apply); if (cr) cr.addEventListener('change', apply);
     var fromHash = function () { var h = decodeURIComponent(location.hash.slice(1)); if (chips.some(function (b) { return b.dataset.filterCat === h; })) { cat = h; apply(); } };
     window.addEventListener('hashchange', fromHash); fromHash();
   }

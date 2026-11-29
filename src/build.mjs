@@ -204,7 +204,9 @@ function productsSorted(lang) { return productsRaw.map((p) => ({ slug: p.slug, .
 function newsSorted(lang) { return newsRaw.map((n) => ({ slug: n.slug, ...loc(n.raw, lang) })).sort((a, b) => String(b.date).localeCompare(String(a.date))); }
 function catalogsSorted(lang) { return catalogsRaw.map((c) => ({ slug: c.slug, ...loc(c.raw, lang) })).sort((a, b) => (a.order || 99) - (b.order || 99)); }
 const asset = (up, p) => (p ? up + String(p).replace(/^\//, '') : '');
-const statusPill = (st, lang) => `<span class="pill pill-${esc(st)}"><i></i>${esc(T[lang].status[st] || st)}</span>`;
+// Disponibilité affichée seulement si « Afficher la disponibilité » est coché dans Coordonnées & réglages.
+const SHOW_STATUS = settingsRaw.show_status === true;
+const statusPill = (st, lang) => !SHOW_STATUS ? '' : `<span class="pill pill-${esc(st)}"><i></i>${esc(T[lang].status[st] || st)}</span>`;
 
 function productCard(p, lang, up, catMap, i = 0) {
   const cat = catMap[p.category];
@@ -355,10 +357,10 @@ function productsPage(lang) {
     </div>
     <div class="filter-row">
       <label class="search">${icon('search')}<span class="sr">${t.search}</span><input id="q" type="search" placeholder="${t.search}" autocomplete="off"></label>
-      <label class="sr" for="st">${t.allStatus}</label>
+      ${SHOW_STATUS ? `<label class="sr" for="st">${t.allStatus}</label>` : ''}
       <label class="sr" for="cr">${t.allCrops}</label>
       <select id="cr"><option value="">${t.allCrops}</option>${cropsSorted(lang).map((c) => `<option value="${c.slug}">${esc(c.title)}</option>`).join('')}</select>
-      <select id="st"><option value="">${t.allStatus}</option>${Object.entries(t.status).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select>
+      ${SHOW_STATUS ? `<select id="st"><option value="">${t.allStatus}</option>${Object.entries(t.status).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select>` : ''}
       <span class="count" aria-live="polite"><b id="count">${prods.length}</b> ${t.results}</span>
     </div>
   </div>
