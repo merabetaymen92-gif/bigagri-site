@@ -171,7 +171,7 @@ td.num { color: var(--slate); }
 .root .logo-img { height: 84px !important; margin: 0 auto; }
 @media (max-width: 640px) { .logo-img { height: 38px !important; } }
 /* photos produits réelles : image entière, sans recadrage */
-.p-media img, .p-hero-media img { object-fit: contain; background: #fff; }
+.p-media img, .p-hero-media img { object-fit: cover; background: #eef3ec; }
 
 /* fond photo / vidéo du hero (réglable dans Pages > Accueil) */
 .hero-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; z-index: 0; }
