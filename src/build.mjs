@@ -272,38 +272,13 @@ function growSection(lang, up) {
   const g = GROW[lang] || GROW.fr;
   const prods = productsSorted(lang);
   const steps = g.steps.map(([title, text], i) => ({ title, text, p: prods.find((x) => x.slug === GROW_PRODUCTS[i]) }));
-  return `<section class="grow" data-grow aria-labelledby="grow-h"><div class="wrap grow-stick">
-  <div class="grow-art" aria-hidden="true"><svg class="grow-plant" viewBox="0 0 400 600">
-    <defs>
-      <radialGradient id="gp-soil" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#7a5a3e"/><stop offset=".7" stop-color="#4e3726"/><stop offset="1" stop-color="#2f2118"/></radialGradient>
-      <filter id="gp-grain" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .18  0 0 0 0 .12  0 0 0 0 .08  0 0 0 1.6 -.55"/><feComposite in2="SourceGraphic" operator="in"/></filter>
-      <linearGradient id="gp-stem" x1="0" x2="1"><stop offset="0" stop-color="#2d6b25"/><stop offset=".45" stop-color="#5aa443"/><stop offset="1" stop-color="#2a5f22"/></linearGradient>
-      <linearGradient id="gp-leaf" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5fae45"/><stop offset="1" stop-color="#2f7a2a"/></linearGradient>
-      <linearGradient id="gp-leaf2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4c9a39"/><stop offset="1" stop-color="#245f22"/></linearGradient>
-      <radialGradient id="gp-green" cx=".38" cy=".35" r=".75"><stop offset="0" stop-color="#b9dc7a"/><stop offset=".55" stop-color="#6fae3c"/><stop offset="1" stop-color="#3d7a22"/></radialGradient>
-      <radialGradient id="gp-red" cx=".38" cy=".35" r=".75"><stop offset="0" stop-color="#ff7a5c"/><stop offset=".5" stop-color="#e0301e"/><stop offset="1" stop-color="#8e1410"/></radialGradient>
-      <radialGradient id="gp-shadow"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-    </defs>
-    <ellipse cx="200" cy="560" rx="190" ry="26" fill="url(#gp-shadow)"/>
-    <g stroke="#c9a57a" stroke-width="2" fill="none" stroke-linecap="round">
-      <path class="gp-draw" data-a="0.03" data-b="0.16" d="M200 535 C197 552 188 566 174 580 M186 562 C180 566 172 566 166 570"/>
-      <path class="gp-draw" data-a="0.05" data-b="0.18" d="M200 535 C206 554 216 566 230 576 M214 563 C222 566 228 572 236 572"/>
-      <path class="gp-draw" data-a="0.07" data-b="0.2" d="M200 538 C199 558 201 574 198 594"/>
-    </g>
-    <path d="M12 540 C40 512 120 504 200 504 C280 504 360 512 388 540 C360 566 280 576 200 576 C120 576 40 566 12 540Z" fill="url(#gp-soil)"/>
-    <path d="M12 540 C40 512 120 504 200 504 C280 504 360 512 388 540 C360 566 280 576 200 576 C120 576 40 566 12 540Z" filter="url(#gp-grain)" fill="#fff"/>
-    <g fill="#6b5240"><ellipse cx="96" cy="536" rx="5" ry="3"/><ellipse cx="288" cy="528" rx="4" ry="2.5"/><ellipse cx="318" cy="548" rx="6" ry="3.5"/><ellipse cx="150" cy="556" rx="3.5" ry="2"/></g>
-    <ellipse class="gp-seed" cx="200" cy="522" rx="10" ry="6.5" fill="#d8b27a" stroke="#a8814d" stroke-width="1"/>
-    <g class="gp-back"></g>
-    <path class="gp-draw" data-a="0.18" data-b="0.56" d="M200 520 C196 470 208 410 198 350 C190 300 206 250 200 172" stroke="url(#gp-stem)" stroke-width="10" fill="none" stroke-linecap="round"/>
-    <g class="gp-front"></g>
-  </svg></div>
-  <div class="grow-copy">
-    <p class="eyebrow">${esc(g.eyebrow)}</p>
-    <h2 id="grow-h">${esc(g.title)}</h2>
-    <p class="lead">${esc(g.lead)}</p>
-    <ol class="grow-steps">${steps.map((x, i) => `<li class="grow-step${i === 0 ? ' is-on' : ''}"><span class="grow-num" aria-hidden="true">0${i + 1}</span><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p>${x.p ? `<a class="grow-prod" href="${up}${route(lang, 'product', x.p.slug)}">${esc(x.p.title)}${icon('arrow', 'ic flip')}</a>` : ''}</li>`).join('')}</ol>
-    <div class="grow-bar" aria-hidden="true"><i></i></div>
+  const title = esc(g.title).split(/\s+/).map((w, i) => `<span class="w" style="--i:${i}">${w}</span>`).join(' ');
+  return `<section class="cine" data-cine data-frames="96" data-base="${up}uploads/grow/" aria-labelledby="cine-h"><div class="cine-stick">
+  <div class="cine-media"><img src="${up}uploads/grow/096.webp" alt="" width="1280" height="732" loading="lazy" decoding="async"></div>
+  <div class="cine-rail" aria-hidden="true">${steps.map(() => '<i><b></b></i>').join('')}</div>
+  <div class="wrap cine-copy">
+    <div class="cine-head"><p class="cine-eyebrow">${esc(g.eyebrow)}</p><h2 class="cine-title" id="cine-h">${title}</h2></div>
+    <ol class="cine-steps">${steps.map((x, i) => `<li class="cine-step"><span class="cine-num" aria-hidden="true">0${i + 1}</span><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p>${x.p ? `<a class="cine-prod" href="${up}${route(lang, 'product', x.p.slug)}">${esc(x.p.title)}${icon('arrow', 'ic flip')}</a>` : ''}</li>`).join('')}</ol>
   </div>
 </div></section>`;
 }
