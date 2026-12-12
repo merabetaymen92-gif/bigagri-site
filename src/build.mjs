@@ -168,7 +168,7 @@ ${img === '/assets/og.png' ? '<meta property="og:image:width" content="1200">\n<
 <link rel="stylesheet" href="${L(AV('assets/site.css'))}">
 <link rel="stylesheet" href="${L(AV('assets/motion.css'))}">
 <link rel="stylesheet" href="${L(AV('assets/theme.css'))}">
-<script>document.documentElement.classList.add('js')</script>
+${key === 'home' ? `<link rel="stylesheet" href="${L(AV('assets/living.css'))}">\n` : ''}<script>document.documentElement.classList.add('js')</script>
 ${ld ? `<script type="application/ld+json">${ld}</script>` : ''}
 </head>
 <body data-page="${key}">
@@ -219,7 +219,7 @@ ${body}
 <a class="wa-float" href="${wa}" target="_blank" rel="noopener" aria-label="${t.whatsapp}">${icon('wa')}<span>${t.whatsapp}</span></a>
 ${key === 'contact' && TURNSTILE ? '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>\n' : ''}<script src="${L(AV('assets/site.js'))}" defer></script>
 <script src="${L(AV('assets/motion.js'))}" defer></script>
-</body>
+${key === 'home' ? `<script src="${L(AV('assets/living.js'))}" defer></script>\n` : ''}</body>
 </html>`;
 }
 
@@ -261,6 +261,53 @@ const altFor = (key, slug) => Object.fromEntries(LANGS.map((l) => [l, route(l, k
 const pageHead = (title, intro, crumbs = '', bg = '') => `<section class="page-head${bg ? ` ph-photo" style="--bg:url('${esc(bg)}')` : ''}"><span class="ph-glow" aria-hidden="true"></span><div class="wrap">${crumbs}<h1 class="ph-title">${esc(title)}</h1>${intro ? `<p class="lead">${esc(intro)}</p>` : ''}</div></section>`;
 
 // ---------- pages ----------
+// "De la graine à la récolte" : un plant de tomate pousse au défilement (static/assets/living.js), un produit réel par stade.
+const GROW = {
+  fr: { eyebrow: 'Programme BIGAGRI', title: 'De la graine à la récolte', lead: 'Faites défiler : à chaque stade de la culture, le bon produit.', steps: [['Semer', 'Des hybrides F1 vigoureux, adaptés au climat algérien.'], ['Enraciner', 'Un biostimulant pour un enracinement rapide et une bonne reprise.'], ['Croître', 'Une nutrition NPK équilibrée en fertigation.'], ['Fleurir', 'Plus de fleurs, une meilleure nouaison.'], ['Récolter', 'Couleur, fermeté et calibre à la maturation.']] },
+  ar: { eyebrow: 'برنامج BIGAGRI', title: 'من البذرة إلى الحصاد', lead: 'مرّر للأسفل: لكل مرحلة من مراحل المحصول، المنتوج المناسب.', steps: [['الزرع', 'هجن F1 قوية ومتأقلمة مع مناخ الجزائر.'], ['التجذير', 'منشط حيوي لتجذير سريع وانطلاقة جيدة للشتلات.'], ['النمو', 'تغذية متوازنة عبر التسميد بالري.'], ['الإزهار', 'إزهار أكثر وعقد أفضل للثمار.'], ['الحصاد', 'لون وصلابة وحجم عند النضج.']] },
+  en: { eyebrow: 'BIGAGRI programme', title: 'From seed to harvest', lead: 'Scroll down: the right product at every crop stage.', steps: [['Sow', 'Vigorous F1 hybrids suited to the Algerian climate.'], ['Root', 'A biostimulant for fast rooting and strong establishment.'], ['Grow', 'Balanced NPK nutrition through fertigation.'], ['Flower', 'More flowers and better fruit set.'], ['Harvest', 'Colour, firmness and size at ripening.']] },
+};
+const GROW_PRODUCTS = ['tomate-khalyda-f1', 'iq-root', 'fertigel-20-20-20', 'iq-flowering', 'iq-ripening'];
+function growSection(lang, up) {
+  const g = GROW[lang] || GROW.fr;
+  const prods = productsSorted(lang);
+  const steps = g.steps.map(([title, text], i) => ({ title, text, p: prods.find((x) => x.slug === GROW_PRODUCTS[i]) }));
+  return `<section class="grow" data-grow aria-labelledby="grow-h"><div class="wrap grow-stick">
+  <div class="grow-art" aria-hidden="true"><svg class="grow-plant" viewBox="0 0 400 600">
+    <defs>
+      <radialGradient id="gp-soil" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#7a5a3e"/><stop offset=".7" stop-color="#4e3726"/><stop offset="1" stop-color="#2f2118"/></radialGradient>
+      <filter id="gp-grain" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .18  0 0 0 0 .12  0 0 0 0 .08  0 0 0 1.6 -.55"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+      <linearGradient id="gp-stem" x1="0" x2="1"><stop offset="0" stop-color="#2d6b25"/><stop offset=".45" stop-color="#5aa443"/><stop offset="1" stop-color="#2a5f22"/></linearGradient>
+      <linearGradient id="gp-leaf" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5fae45"/><stop offset="1" stop-color="#2f7a2a"/></linearGradient>
+      <linearGradient id="gp-leaf2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4c9a39"/><stop offset="1" stop-color="#245f22"/></linearGradient>
+      <radialGradient id="gp-green" cx=".38" cy=".35" r=".75"><stop offset="0" stop-color="#b9dc7a"/><stop offset=".55" stop-color="#6fae3c"/><stop offset="1" stop-color="#3d7a22"/></radialGradient>
+      <radialGradient id="gp-red" cx=".38" cy=".35" r=".75"><stop offset="0" stop-color="#ff7a5c"/><stop offset=".5" stop-color="#e0301e"/><stop offset="1" stop-color="#8e1410"/></radialGradient>
+      <radialGradient id="gp-shadow"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    </defs>
+    <ellipse cx="200" cy="560" rx="190" ry="26" fill="url(#gp-shadow)"/>
+    <g stroke="#c9a57a" stroke-width="2" fill="none" stroke-linecap="round">
+      <path class="gp-draw" data-a="0.03" data-b="0.16" d="M200 535 C197 552 188 566 174 580 M186 562 C180 566 172 566 166 570"/>
+      <path class="gp-draw" data-a="0.05" data-b="0.18" d="M200 535 C206 554 216 566 230 576 M214 563 C222 566 228 572 236 572"/>
+      <path class="gp-draw" data-a="0.07" data-b="0.2" d="M200 538 C199 558 201 574 198 594"/>
+    </g>
+    <path d="M12 540 C40 512 120 504 200 504 C280 504 360 512 388 540 C360 566 280 576 200 576 C120 576 40 566 12 540Z" fill="url(#gp-soil)"/>
+    <path d="M12 540 C40 512 120 504 200 504 C280 504 360 512 388 540 C360 566 280 576 200 576 C120 576 40 566 12 540Z" filter="url(#gp-grain)" fill="#fff"/>
+    <g fill="#6b5240"><ellipse cx="96" cy="536" rx="5" ry="3"/><ellipse cx="288" cy="528" rx="4" ry="2.5"/><ellipse cx="318" cy="548" rx="6" ry="3.5"/><ellipse cx="150" cy="556" rx="3.5" ry="2"/></g>
+    <ellipse class="gp-seed" cx="200" cy="522" rx="10" ry="6.5" fill="#d8b27a" stroke="#a8814d" stroke-width="1"/>
+    <g class="gp-back"></g>
+    <path class="gp-draw" data-a="0.18" data-b="0.56" d="M200 520 C196 470 208 410 198 350 C190 300 206 250 200 172" stroke="url(#gp-stem)" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <g class="gp-front"></g>
+  </svg></div>
+  <div class="grow-copy">
+    <p class="eyebrow">${esc(g.eyebrow)}</p>
+    <h2 id="grow-h">${esc(g.title)}</h2>
+    <p class="lead">${esc(g.lead)}</p>
+    <ol class="grow-steps">${steps.map((x, i) => `<li class="grow-step${i === 0 ? ' is-on' : ''}"><span class="grow-num" aria-hidden="true">0${i + 1}</span><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p>${x.p ? `<a class="grow-prod" href="${up}${route(lang, 'product', x.p.slug)}">${esc(x.p.title)}${icon('arrow', 'ic flip')}</a>` : ''}</li>`).join('')}</ol>
+    <div class="grow-bar" aria-hidden="true"><i></i></div>
+  </div>
+</div></section>`;
+}
+
 const ELEMENTS = [['N', 7], ['P', 15], ['K', 19], ['Ca', 20], ['Fe', 26], ['Zn', 30]];
 const ELEMENT_NAMES = { fr: ['Azote', 'Phosphore', 'Potassium', 'Calcium', 'Fer', 'Zinc'], ar: ['آزوت', 'فوسفور', 'بوتاسيوم', 'كالسيوم', 'حديد', 'زنك'], en: ['Nitrogen', 'Phosphorus', 'Potassium', 'Calcium', 'Iron', 'Zinc'] };
 function homePage(lang) {
@@ -313,6 +360,8 @@ function homePage(lang) {
 <section class="strengths"><div class="wrap strengths-grid">
 ${(h.strengths || []).map((x, i) => `<div class="strength" data-reveal style="--d:${i * 0.08}s"><h2>${esc(x.title)}</h2><p>${esc(x.text)}</p></div>`).join('')}
 </div></section>
+
+${growSection(lang, up)}
 
 ${(h.services || []).length ? `<section class="section services"><div class="wrap">
   <div class="sec-head" data-reveal><div><p class="eyebrow">BIGAGRI</p><h2>${esc(h.services_title)}</h2><p class="lead">${esc(h.services_text)}</p></div><a class="link-arrow" href="${up}${route(lang, 'contact')}">${t.contactUs}${icon('arrow', 'ic flip')}</a></div>

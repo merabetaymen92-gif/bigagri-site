@@ -1,0 +1,44 @@
+/* BIGAGRI – effets vivants de l'accueil (voir living.js) */
+
+/* hero : la photo devient de l'eau (canvas posé exactement sur la photo) */
+.hero-water { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: 0; transition: opacity .8s ease; pointer-events: none; }
+.hero-water.is-on { opacity: 1; }
+
+/* section "De la graine à la récolte" : sans JS ou avec moins d'animations = section normale */
+.grow { background: linear-gradient(180deg, #fff 0%, #F4FAF2 100%); }
+.grow-stick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: center; padding-block: clamp(48px, 8vw, 96px); }
+.grow-art { display: none; }
+.js .grow-art { display: block; }
+.grow-plant { display: block; width: 100%; max-height: 72vh; margin-inline: auto; overflow: visible; }
+.grow-copy h2 { font-size: clamp(1.8rem, 3.4vw, 2.8rem); line-height: 1.1; margin: 6px 0 10px; }
+.grow-copy > .lead { color: var(--ink-2); max-width: 46ch; margin-bottom: 26px; }
+.grow-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+.grow-step { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; align-items: start; }
+.grow-num { grid-row: span 3; font: 800 2.4rem/1 'Raleway', sans-serif; color: var(--green); opacity: .3; min-width: 1.6em; }
+.grow-step h3 { margin: 0; font-size: 1.35rem; }
+.grow-step p { margin: 0; color: var(--ink-2); max-width: 42ch; }
+.grow-prod { justify-self: start; display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; padding: 7px 16px; border-radius: 40px; background: var(--green-dark); color: #fff; font: 600 .9rem 'Raleway', sans-serif; text-decoration: none; transition: background .2s, transform .2s; }
+.grow-prod:hover, .grow-prod:focus-visible { background: var(--green); transform: translateY(-1px); }
+.grow-prod .ic { width: 16px; height: 16px; }
+.grow-bar { display: none; }
+
+/* mode animé : la section est longue, son contenu reste collé à l'écran et le plant pousse au défilement */
+.grow.grow-on { height: 520vh; }
+.grow-on .grow-stick { position: sticky; top: var(--header-h, 76px); height: calc(100svh - var(--header-h, 76px)); padding-block: 0; }
+.grow-on .grow-steps { position: relative; min-height: 210px; }
+.grow-on .grow-step { position: absolute; inset: 0 0 auto 0; opacity: 0; transform: translateY(24px); transition: opacity .45s ease, transform .45s cubic-bezier(.22, 1, .36, 1); pointer-events: none; }
+.grow-on .grow-step.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.grow-on .grow-num { font-size: clamp(3rem, 6vw, 5rem); }
+.grow-on .grow-bar { display: block; height: 4px; width: min(260px, 70%); margin-top: 26px; background: #dfeedb; border-radius: 4px; overflow: hidden; }
+.grow-on .grow-bar i { display: block; height: 100%; width: 0; background: var(--green); }
+
+@media (max-width: 860px) {
+  .grow-stick { grid-template-columns: minmax(0, 1fr); }
+  .grow-plant { max-height: 46vh; }
+  .grow-on .grow-stick { grid-template-rows: minmax(0, 1fr) auto; align-content: center; gap: 10px; padding-block: 12px 24px; }
+  .grow-on .grow-art { min-height: 0; height: 100%; }
+  .grow-on .grow-plant { height: 100%; max-height: none; }
+  .grow-on .grow-copy > .lead { display: none; }
+  .grow-on .grow-steps { min-height: 190px; }
+  .grow-copy h2 { font-size: 1.6rem; }
+}
