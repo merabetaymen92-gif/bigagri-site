@@ -168,7 +168,7 @@ ${img === '/assets/og.png' ? '<meta property="og:image:width" content="1200">\n<
 <link rel="stylesheet" href="${L(AV('assets/site.css'))}">
 <link rel="stylesheet" href="${L(AV('assets/motion.css'))}">
 <link rel="stylesheet" href="${L(AV('assets/theme.css'))}">
-<script>document.documentElement.classList.add('js')</script>
+${key === 'home' ? `<link rel="stylesheet" href="${L(AV('assets/living.css'))}">\n` : ''}<script>document.documentElement.classList.add('js')</script>
 ${ld ? `<script type="application/ld+json">${ld}</script>` : ''}
 </head>
 <body data-page="${key}">
@@ -219,7 +219,7 @@ ${body}
 <a class="wa-float" href="${wa}" target="_blank" rel="noopener" aria-label="${t.whatsapp}">${icon('wa')}<span>${t.whatsapp}</span></a>
 ${key === 'contact' && TURNSTILE ? '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>\n' : ''}<script src="${L(AV('assets/site.js'))}" defer></script>
 <script src="${L(AV('assets/motion.js'))}" defer></script>
-</body>
+${key === 'home' ? `<script src="${L(AV('assets/living.js'))}" defer></script>\n` : ''}</body>
 </html>`;
 }
 
