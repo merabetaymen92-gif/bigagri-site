@@ -261,28 +261,6 @@ const altFor = (key, slug) => Object.fromEntries(LANGS.map((l) => [l, route(l, k
 const pageHead = (title, intro, crumbs = '', bg = '') => `<section class="page-head${bg ? ` ph-photo" style="--bg:url('${esc(bg)}')` : ''}"><span class="ph-glow" aria-hidden="true"></span><div class="wrap">${crumbs}<h1 class="ph-title">${esc(title)}</h1>${intro ? `<p class="lead">${esc(intro)}</p>` : ''}</div></section>`;
 
 // ---------- pages ----------
-// "De la graine à la récolte" : un plant de tomate pousse au défilement (static/assets/living.js), un produit réel par stade.
-const GROW = {
-  fr: { eyebrow: 'Programme BIGAGRI', title: 'De la graine à la récolte', lead: 'Faites défiler : à chaque stade de la culture, le bon produit.', steps: [['Semer', 'Des hybrides F1 vigoureux, adaptés au climat algérien.'], ['Enraciner', 'Un biostimulant pour un enracinement rapide et une bonne reprise.'], ['Croître', 'Une nutrition NPK équilibrée en fertigation.'], ['Fleurir', 'Plus de fleurs, une meilleure nouaison.'], ['Récolter', 'Couleur, fermeté et calibre à la maturation.']] },
-  ar: { eyebrow: 'برنامج BIGAGRI', title: 'من البذرة إلى الحصاد', lead: 'مرّر للأسفل: لكل مرحلة من مراحل المحصول، المنتوج المناسب.', steps: [['الزرع', 'هجن F1 قوية ومتأقلمة مع مناخ الجزائر.'], ['التجذير', 'منشط حيوي لتجذير سريع وانطلاقة جيدة للشتلات.'], ['النمو', 'تغذية متوازنة عبر التسميد بالري.'], ['الإزهار', 'إزهار أكثر وعقد أفضل للثمار.'], ['الحصاد', 'لون وصلابة وحجم عند النضج.']] },
-  en: { eyebrow: 'BIGAGRI programme', title: 'From seed to harvest', lead: 'Scroll down: the right product at every crop stage.', steps: [['Sow', 'Vigorous F1 hybrids suited to the Algerian climate.'], ['Root', 'A biostimulant for fast rooting and strong establishment.'], ['Grow', 'Balanced NPK nutrition through fertigation.'], ['Flower', 'More flowers and better fruit set.'], ['Harvest', 'Colour, firmness and size at ripening.']] },
-};
-const GROW_PRODUCTS = ['tomate-khalyda-f1', 'iq-root', 'fertigel-20-20-20', 'iq-flowering', 'iq-ripening'];
-function growSection(lang, up) {
-  const g = GROW[lang] || GROW.fr;
-  const prods = productsSorted(lang);
-  const steps = g.steps.map(([title, text], i) => ({ title, text, p: prods.find((x) => x.slug === GROW_PRODUCTS[i]) }));
-  const title = esc(g.title).split(/\s+/).map((w, i) => `<span class="w" style="--i:${i}">${w}</span>`).join(' ');
-  return `<section class="cine" data-cine data-frames="96" data-base="${up}uploads/grow/" aria-labelledby="cine-h"><div class="cine-stick">
-  <div class="cine-media"><img src="${up}uploads/grow/096.webp" alt="" width="1280" height="732" loading="lazy" decoding="async"></div>
-  <div class="cine-rail" aria-hidden="true">${steps.map(() => '<i><b></b></i>').join('')}</div>
-  <div class="wrap cine-copy">
-    <div class="cine-head"><p class="cine-eyebrow">${esc(g.eyebrow)}</p><h2 class="cine-title" id="cine-h">${title}</h2></div>
-    <ol class="cine-steps">${steps.map((x, i) => `<li class="cine-step"><span class="cine-num" aria-hidden="true">0${i + 1}</span><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p>${x.p ? `<a class="cine-prod" href="${up}${route(lang, 'product', x.p.slug)}">${esc(x.p.title)}${icon('arrow', 'ic flip')}</a>` : ''}</li>`).join('')}</ol>
-  </div>
-</div></section>`;
-}
-
 const ELEMENTS = [['N', 7], ['P', 15], ['K', 19], ['Ca', 20], ['Fe', 26], ['Zn', 30]];
 const ELEMENT_NAMES = { fr: ['Azote', 'Phosphore', 'Potassium', 'Calcium', 'Fer', 'Zinc'], ar: ['آزوت', 'فوسفور', 'بوتاسيوم', 'كالسيوم', 'حديد', 'زنك'], en: ['Nitrogen', 'Phosphorus', 'Potassium', 'Calcium', 'Iron', 'Zinc'] };
 function homePage(lang) {
@@ -335,8 +313,6 @@ function homePage(lang) {
 <section class="strengths"><div class="wrap strengths-grid">
 ${(h.strengths || []).map((x, i) => `<div class="strength" data-reveal style="--d:${i * 0.08}s"><h2>${esc(x.title)}</h2><p>${esc(x.text)}</p></div>`).join('')}
 </div></section>
-
-${growSection(lang, up)}
 
 ${(h.services || []).length ? `<section class="section services"><div class="wrap">
   <div class="sec-head" data-reveal><div><p class="eyebrow">BIGAGRI</p><h2>${esc(h.services_title)}</h2><p class="lead">${esc(h.services_text)}</p></div><a class="link-arrow" href="${up}${route(lang, 'contact')}">${t.contactUs}${icon('arrow', 'ic flip')}</a></div>
