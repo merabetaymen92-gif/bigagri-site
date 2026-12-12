@@ -1,0 +1,37 @@
+{
+  "fr": {
+    "title": "Stimulant de maturation",
+    "summary": "Pour la maturation, la coloration et la qualité des fruits.",
+    "crops": "",
+    "body": "Composition, doses et fiche technique sur demande.",
+    "dosage": [],
+    "category": "biostimulants",
+    "status": "disponible",
+    "featured": false,
+    "order": 303,
+    "npk": "",
+    "image": "https://images.unsplash.com/photo-1637987327476-5c77df3cb16d?auto=format&fit=crop&w=1000&h=1000&q=80",
+    "datasheet": "",
+    "packaging": "",
+    "composition": [],
+    "crops_list": [],
+    "formulation": "",
+    "manufacturer": "",
+    "visible": true,
+    "new": false
+  },
+  "ar": {
+    "title": "منشط النضج",
+    "summary": "للنضج والتلوين وجودة الثمار.",
+    "crops": "",
+    "body": "التركيبة والجرعات والبطاقة التقنية عند الطلب.",
+    "dosage": []
+  },
+  "en": {
+    "title": "Ripening booster",
+    "summary": "For ripening, colour and fruit quality.",
+    "crops": "",
+    "body": "Composition, rates and data sheet on request.",
+    "dosage": []
+  }
+}

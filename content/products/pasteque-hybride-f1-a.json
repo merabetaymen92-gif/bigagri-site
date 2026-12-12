@@ -1,0 +1,37 @@
+{
+  "fr": {
+    "title": "Pastèque hybride F1 – A",
+    "summary": "Semence hybride F1 de pastèque.",
+    "crops": "",
+    "body": "Composition, doses et fiche technique sur demande.",
+    "dosage": [],
+    "category": "semences",
+    "status": "disponible",
+    "featured": false,
+    "order": 111,
+    "npk": "",
+    "image": "https://images.unsplash.com/photo-1666000405210-323fd93d8d8f?auto=format&fit=crop&w=1000&h=1000&q=80",
+    "datasheet": "",
+    "packaging": "",
+    "composition": [],
+    "crops_list": [],
+    "formulation": "",
+    "manufacturer": "",
+    "visible": true,
+    "new": false
+  },
+  "ar": {
+    "title": "دلاع هجين F1 – A",
+    "summary": "بذور دلاع هجينة F1.",
+    "crops": "",
+    "body": "التركيبة والجرعات والبطاقة التقنية عند الطلب.",
+    "dosage": []
+  },
+  "en": {
+    "title": "Hybrid watermelon F1 – A",
+    "summary": "F1 hybrid watermelon seed.",
+    "crops": "",
+    "body": "Composition, rates and data sheet on request.",
+    "dosage": []
+  }
+}

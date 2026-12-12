@@ -1,0 +1,39 @@
+{
+  "fr": {
+    "title": "Tomate hybride F1 – B",
+    "summary": "Semence hybride F1 de tomate.",
+    "crops": "",
+    "body": "Composition, doses et fiche technique sur demande.",
+    "dosage": [],
+    "category": "semences",
+    "status": "disponible",
+    "featured": false,
+    "order": 105,
+    "npk": "",
+    "image": "https://images.unsplash.com/photo-1573196444577-af471298e034?auto=format&fit=crop&w=1000&h=1000&q=80",
+    "datasheet": "",
+    "packaging": "",
+    "composition": [],
+    "crops_list": [
+      "tomate"
+    ],
+    "formulation": "",
+    "manufacturer": "",
+    "visible": true,
+    "new": false
+  },
+  "ar": {
+    "title": "طماطم هجينة F1 – B",
+    "summary": "بذور طماطم هجينة F1.",
+    "crops": "",
+    "body": "التركيبة والجرعات والبطاقة التقنية عند الطلب.",
+    "dosage": []
+  },
+  "en": {
+    "title": "Hybrid tomato F1 – B",
+    "summary": "F1 hybrid tomato seed.",
+    "crops": "",
+    "body": "Composition, rates and data sheet on request.",
+    "dosage": []
+  }
+}

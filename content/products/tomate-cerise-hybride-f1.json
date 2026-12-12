@@ -1,0 +1,39 @@
+{
+  "fr": {
+    "title": "Tomate cerise hybride F1",
+    "summary": "Semence hybride F1 de tomate cerise.",
+    "crops": "",
+    "body": "Composition, doses et fiche technique sur demande.",
+    "dosage": [],
+    "category": "semences",
+    "status": "disponible",
+    "featured": false,
+    "order": 109,
+    "npk": "",
+    "image": "https://images.unsplash.com/photo-1645628100819-981300372236?auto=format&fit=crop&w=1000&h=1000&q=80",
+    "datasheet": "",
+    "packaging": "",
+    "composition": [],
+    "crops_list": [
+      "tomate"
+    ],
+    "formulation": "",
+    "manufacturer": "",
+    "visible": true,
+    "new": false
+  },
+  "ar": {
+    "title": "طماطم كرزية هجينة F1",
+    "summary": "بذور طماطم كرزية هجينة F1.",
+    "crops": "",
+    "body": "التركيبة والجرعات والبطاقة التقنية عند الطلب.",
+    "dosage": []
+  },
+  "en": {
+    "title": "Hybrid cherry tomato F1",
+    "summary": "F1 hybrid cherry tomato seed.",
+    "crops": "",
+    "body": "Composition, rates and data sheet on request.",
+    "dosage": []
+  }
+}

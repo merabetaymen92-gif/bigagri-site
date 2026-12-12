@@ -1,0 +1,37 @@
+{
+  "fr": {
+    "title": "Melon hybride F1 – B",
+    "summary": "Semence hybride F1 de melon.",
+    "crops": "",
+    "body": "Composition, doses et fiche technique sur demande.",
+    "dosage": [],
+    "category": "semences",
+    "status": "disponible",
+    "featured": false,
+    "order": 107,
+    "npk": "",
+    "image": "https://images.unsplash.com/photo-1649945434181-14f8c901ebe3?auto=format&fit=crop&w=1000&h=1000&q=80",
+    "datasheet": "",
+    "packaging": "",
+    "composition": [],
+    "crops_list": [],
+    "formulation": "",
+    "manufacturer": "",
+    "visible": true,
+    "new": false
+  },
+  "ar": {
+    "title": "بطيخ أصفر هجين F1 – B",
+    "summary": "بذور بطيخ هجينة F1.",
+    "crops": "",
+    "body": "التركيبة والجرعات والبطاقة التقنية عند الطلب.",
+    "dosage": []
+  },
+  "en": {
+    "title": "Hybrid melon F1 – B",
+    "summary": "F1 hybrid melon seed.",
+    "crops": "",
+    "body": "Composition, rates and data sheet on request.",
+    "dosage": []
+  }
+}
